@@ -9254,6 +9254,31 @@ export const chartConfigs: Record<string, ChartConfig> = {
       ],
     },
     {
+      name: 'Production Hardening',
+      collapsible: true,
+      gateField: 'sysctl.enabled',
+      fields: [
+        {
+          label: 'vm.max_map_count Minimum',
+          key: 'sysctl.vmMaxMapCount',
+          type: 'number',
+          default: '524288',
+          min: 262144,
+          max: 2147483647,
+          description: 'Minimum node value enforced by the privileged sysctl init container',
+        },
+        {
+          label: 'fs.file-max Minimum',
+          key: 'sysctl.fsFileMax',
+          type: 'number',
+          default: '131072',
+          min: 65536,
+          max: 2147483647,
+          description: 'Minimum node file-handle limit enforced by the privileged sysctl init container',
+        },
+      ],
+    },
+    {
       name: 'Plugins',
       collapsible: true,
       fields: [
@@ -9299,6 +9324,14 @@ export const chartConfigs: Record<string, ChartConfig> = {
           default: '30s',
           description: 'Prometheus scrape interval for native SonarQube metrics',
         },
+        {
+          label: 'Authentication Field',
+          key: 'metrics.serviceMonitor.authenticationMode',
+          type: 'select',
+          default: 'authorization',
+          options: ['authorization', 'bearerTokenSecret'],
+          description: 'Use legacy bearerTokenSecret only with older Prometheus Operator CRDs',
+        },
       ],
     },
     {
@@ -9325,6 +9358,20 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'toggle',
           default: 'false',
           description: 'Optionally persist logs; logs are not recovery state',
+        },
+        {
+          label: 'Data emptyDir Limit',
+          key: 'emptyDir.data.sizeLimit',
+          type: 'text',
+          default: '',
+          description: 'Bound Elasticsearch data when the data PVC is disabled',
+        },
+        {
+          label: 'Extensions emptyDir Limit',
+          key: 'emptyDir.extensions.sizeLimit',
+          type: 'text',
+          default: '',
+          description: 'Bound plugin storage when the extensions PVC is disabled',
         },
       ],
     },
