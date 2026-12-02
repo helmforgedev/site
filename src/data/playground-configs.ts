@@ -9175,7 +9175,21 @@ export const chartConfigs: Record<string, ChartConfig> = {
     {
       name: 'General',
       fields: [
+        {
+          label: 'Image Tag',
+          key: 'image.tag',
+          type: 'text',
+          default: '26.11.0.134175-community',
+          description: 'Pinned SonarQube Community Build image tag',
+        },
         { label: 'Replicas', key: 'replicaCount', type: 'number', default: '1', description: 'SonarQube pod count' },
+        {
+          label: 'Service Links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject Kubernetes Service environment variables into SonarQube pods',
+        },
         {
           label: 'HTTP Listener Port',
           key: 'containerPorts.http',
@@ -9209,6 +9223,34 @@ export const chartConfigs: Record<string, ChartConfig> = {
           default: 'false',
           description: 'Deploy HelmForge PostgreSQL',
         },
+        {
+          label: 'Web JVM Options',
+          key: 'sonarqube.webJavaOpts',
+          type: 'text',
+          default: '-Xms1g -Xmx1g',
+          description: 'Heap settings for the web process',
+        },
+        {
+          label: 'Compute Engine JVM Options',
+          key: 'sonarqube.ceJavaOpts',
+          type: 'text',
+          default: '-Xms2g -Xmx2g',
+          description: 'Heap settings for the compute engine process',
+        },
+        {
+          label: 'Search JVM Options',
+          key: 'sonarqube.searchJavaOpts',
+          type: 'text',
+          default: '-Xms1g -Xmx1g',
+          description: 'Heap settings for embedded search',
+        },
+        {
+          label: 'Memory Limit',
+          key: 'resources.limits.memory',
+          type: 'text',
+          default: '5Gi',
+          description: 'SonarQube container memory limit',
+        },
       ],
     },
     {
@@ -9228,6 +9270,34 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'toggle',
           default: 'false',
           description: 'Enable community branch plugin',
+        },
+      ],
+    },
+    {
+      name: 'Metrics',
+      collapsible: true,
+      gateField: 'metrics.serviceMonitor.enabled',
+      fields: [
+        {
+          label: 'Monitoring Secret',
+          key: 'sonarqube.existingMonitoringPasscodeSecret',
+          type: 'text',
+          default: 'sonarqube-monitoring',
+          description: 'Secret containing the SonarQube system passcode',
+        },
+        {
+          label: 'Monitoring Secret Key',
+          key: 'sonarqube.existingMonitoringPasscodeSecretKey',
+          type: 'text',
+          default: 'monitoring-passcode',
+          description: 'Secret key containing the SonarQube system passcode',
+        },
+        {
+          label: 'Scrape Interval',
+          key: 'metrics.serviceMonitor.interval',
+          type: 'text',
+          default: '30s',
+          description: 'Prometheus scrape interval for native SonarQube metrics',
         },
       ],
     },
