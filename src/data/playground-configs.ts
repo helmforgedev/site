@@ -9263,6 +9263,8 @@ export const chartConfigs: Record<string, ChartConfig> = {
           key: 'sysctl.vmMaxMapCount',
           type: 'number',
           default: '524288',
+          min: 262144,
+          max: 2147483647,
           description: 'Minimum node value enforced by the privileged sysctl init container',
         },
         {
@@ -9270,6 +9272,8 @@ export const chartConfigs: Record<string, ChartConfig> = {
           key: 'sysctl.fsFileMax',
           type: 'number',
           default: '131072',
+          min: 65536,
+          max: 2147483647,
           description: 'Minimum node file-handle limit enforced by the privileged sysctl init container',
         },
       ],
