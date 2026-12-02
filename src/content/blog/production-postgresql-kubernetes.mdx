@@ -1,14 +1,16 @@
 ---
 title: 'Deploy Production-Ready PostgreSQL on Kubernetes'
-description: 'Run PostgreSQL with replication, backups, and real monitoring using the HelmForge chart.'
+description: 'Run PostgreSQL 19 with replication, backups, monitoring, and a tested migration path from PostgreSQL 18 using the HelmForge chart.'
 date: 2026-04-02
 publishDate: 2026-04-02
+updatedAt: 2026-12-02
 authorId: 'maicon-berlofa'
 category: 'databases'
 tags: ['tutorial', 'postgresql', 'database', 'kubernetes']
 relatedCharts: ['postgresql', 'mysql', 'mariadb', 'mongodb']
 coverImage: '/blog/2026-04-02-production-postgresql-kubernetes-hero.webp'
 coverAlt: 'Production PostgreSQL on Kubernetes with replication, backup, and monitoring'
+schemaType: 'BlogPosting'
 ---
 
 import PostgresqlDiagram from '../../components/diagrams/PostgresqlDiagram.astro';
@@ -17,6 +19,7 @@ import PostgresqlDiagram from '../../components/diagrams/PostgresqlDiagram.astro
 
 By the end of this guide, you will have:
 
+- PostgreSQL 19 using the HelmForge chart 3.x release line
 - PostgreSQL in replication mode (1 primary + 1 replica)
 - Nightly S3 backups
 - Metrics exporter enabled
@@ -44,13 +47,13 @@ kubectl create namespace databases
 
 kubectl create secret generic postgresql-credentials \
   --namespace databases \
-  --from-literal=postgres-password='replace-me' \
-  --from-literal=replication-password='replace-me-too'
+  --from-literal=postgres-password=REPLACE_ME \
+  --from-literal=replication-password=REPLACE_ME
 
 kubectl create secret generic backup-s3-credentials \
   --namespace databases \
-  --from-literal=access-key='YOUR_ACCESS_KEY' \
-  --from-literal=secret-key='YOUR_SECRET_KEY'
+  --from-literal=access-key=REPLACE_ME \
+  --from-literal=secret-key=REPLACE_ME
 ```
 
 ## Step 3: Create a production values file
@@ -130,8 +133,8 @@ You should see primary + replica pods, PVCs bound, and backup CronJob present.
 ```bash
 kubectl run pg-test --rm -it --restart=Never \
   --namespace databases \
-  --image=postgres:17 \
-  --env="PGPASSWORD=replace-me" \
+  --image=postgres:19.0-trixie \
+  --env="PGPASSWORD=REPLACE_ME" \
   -- psql -h postgresql-read -U postgres -d postgres -c "SELECT status, conninfo FROM pg_stat_wal_receiver;"
 ```
 
@@ -164,6 +167,24 @@ kubectl logs -n databases job/postgresql-backup-manual -f
 
 Confirm the artifact appears in your S3 bucket/prefix.
 
+## Migrating from PostgreSQL 18
+
+Chart 3.x changes the default database and backup-client images from PostgreSQL
+18.7 to 19.0. PostgreSQL major releases use incompatible data-directory
+formats: a Helm upgrade must not start PostgreSQL 19 against an existing
+PostgreSQL 18 PVC.
+
+Use a new release and new storage, then migrate with a tested logical dump and
+restore. Stop writes before the final dump, verify extensions and roles, restore
+into PostgreSQL 19, validate application queries and backups, and only then move
+traffic. Keep the PostgreSQL 18 release and its PVCs recoverable through the
+rollback window.
+
+The chart repository includes the complete
+[PostgreSQL 18 to 19 migration guide](https://github.com/helmforgedev/charts/blob/main/charts/postgresql/docs/migration-18-to-19.md)
+and an executable migration test that preserves deterministic data across the
+two major versions.
+
 ## Production notes
 
 - Keep replication passwords in external secret managers where possible.
@@ -179,5 +200,6 @@ Confirm the artifact appears in your S3 bucket/prefix.
 ## References
 
 - [PostgreSQL documentation](https://www.postgresql.org/docs/)
+- [PostgreSQL upgrading documentation](https://www.postgresql.org/docs/current/upgrading.html)
 - [Kubernetes StatefulSet documentation](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)
 - [Prometheus documentation](https://prometheus.io/docs/introduction/overview/)
