@@ -9175,6 +9175,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
     {
       name: 'General',
       fields: [
+        {
+          label: 'Image Tag',
+          key: 'image.tag',
+          type: 'text',
+          default: '26.11.0.134175-community',
+          description: 'Pinned SonarQube Community Build image tag',
+        },
         { label: 'Replicas', key: 'replicaCount', type: 'number', default: '1', description: 'SonarQube pod count' },
         {
           label: 'HTTP Listener Port',
@@ -9228,6 +9235,34 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'toggle',
           default: 'false',
           description: 'Enable community branch plugin',
+        },
+        {
+          label: 'Branch Plugin Version',
+          key: 'communityBranchPlugin.version',
+          type: 'text',
+          default: '26.11.0',
+          description: 'Community Branch Plugin version aligned with SonarQube',
+        },
+      ],
+    },
+    {
+      name: 'Metrics',
+      collapsible: true,
+      gateField: 'metrics.enabled',
+      fields: [
+        {
+          label: 'ServiceMonitor',
+          key: 'metrics.serviceMonitor.enabled',
+          type: 'toggle',
+          default: 'false',
+          description: 'Create a Prometheus Operator ServiceMonitor for authenticated native metrics',
+        },
+        {
+          label: 'Scrape Interval',
+          key: 'metrics.serviceMonitor.interval',
+          type: 'text',
+          default: '30s',
+          description: 'Prometheus scrape interval',
         },
       ],
     },
