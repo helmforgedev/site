@@ -14609,7 +14609,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '2026.10.0',
+          default: '2026.11.0',
           description: 'Pinned Pi-hole image tag',
         },
         {
@@ -14653,6 +14653,27 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'text',
           default: '256Mi',
           description: 'Memory limit',
+        },
+      ],
+    },
+    {
+      name: 'Prometheus Metrics',
+      collapsible: true,
+      gateField: 'metrics.enabled',
+      fields: [
+        {
+          label: 'ServiceMonitor',
+          key: 'metrics.serviceMonitor.enabled',
+          type: 'toggle',
+          default: 'false',
+          description: 'Discover authenticated Pi-hole metrics with Prometheus Operator',
+        },
+        {
+          label: 'Exporter Startup Probe',
+          key: 'metrics.startupProbe.enabled',
+          type: 'toggle',
+          default: 'true',
+          description: 'Keep the pod unready until the exporter authenticates and returns metrics',
         },
       ],
     },
