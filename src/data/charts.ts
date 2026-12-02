@@ -1469,7 +1469,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.1.2',
-    appVersion: '26.8.0.126808',
+    appVersion: '26.11.0.134175',
     category: 'security',
     keywords: ['sonarqube', 'code-quality', 'static-analysis', 'clean-code', 'ci', 'devsecops', 'java', 'quality-gate'],
     hasValuesSchema: true,
