@@ -11000,6 +11000,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
           description: 'Deployment architecture',
         },
         {
+          label: 'Enable Service Links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
           label: 'Replica Count',
           key: 'replication.readReplicas.replicaCount',
           type: 'number',

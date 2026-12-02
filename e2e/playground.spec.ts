@@ -1139,6 +1139,19 @@ test.describe('Playground', () => {
     await expect(page.locator('#playground-code')).not.toContainText('replication.wal.maxSlotWalKeepSize');
   });
 
+  test('PostgreSQL keeps legacy Service links opt-in', async ({ page }) => {
+    await page.goto('/playground');
+    await page.locator('.playground-chart-btn[data-slug="postgresql"]').click();
+
+    const output = page.locator('#playground-code');
+    const serviceLinks = page.locator('button[data-field-key="enableServiceLinks"]');
+    await expect(output).not.toContainText('enableServiceLinks');
+    await serviceLinks.click();
+    await expect(output).toContainText('enableServiceLinks=true');
+    await serviceLinks.click();
+    await expect(output).not.toContainText('enableServiceLinks');
+  });
+
   test('PostgreSQL retention controls follow the selected architecture', async ({ page }) => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="postgresql"]').click();
