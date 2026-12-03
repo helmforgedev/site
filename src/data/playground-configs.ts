@@ -3832,6 +3832,20 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Network compatibility',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Enable legacy Service environment variables for containers that require them',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Example resource annotation. Resource-specific values take precedence.',
+        },
+        {
           label: 'IPv6 listeners',
           key: 'proxy.ipv6',
           type: 'toggle',
