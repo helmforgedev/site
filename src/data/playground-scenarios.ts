@@ -9,6 +9,30 @@ export interface PlaygroundScenario {
 }
 
 export const scenarios: Record<string, { label: string; description: string; values: Record<string, string> }[]> = {
+  kafka: [
+    {
+      label: 'Secure internal cluster',
+      description: 'Three dedicated brokers, three controllers and application identities over SCRAM and TLS',
+      values: {
+        architecture: 'cluster',
+        'security.mode': 'scram',
+        'security.tlsSecret': 'kafka-node-tls',
+        'pdb.enabled': 'true',
+      },
+    },
+    {
+      label: 'External broker',
+      description: 'Single broker with a TLS LoadBalancer and an explicit client network',
+      values: {
+        'security.mode': 'scram',
+        'security.tlsSecret': 'kafka-node-tls',
+        'externalAccess.enabled': 'true',
+        'externalAccess.endpoints[0].host': 'kafka.example.com',
+        'externalAccess.endpoints[0].port': '9095',
+        'networkPolicy.externalPeers[0].ipBlock.cidr': '192.0.2.0/24',
+      },
+    },
+  ],
   ente: [
     {
       label: 'Secure Single Instance',
