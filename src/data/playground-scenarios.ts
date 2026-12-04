@@ -697,7 +697,8 @@ export const scenarios: Record<string, { label: string; description: string; val
   ntfy: [
     {
       label: 'Rate-limited proxy backend',
-      description: 'Use only behind a proxy that overwrites forwarded headers and is the only peer allowed to reach ntfy',
+      description:
+        'Use only behind a proxy that overwrites forwarded headers and is the only peer allowed to reach ntfy',
       values: {
         'ntfy.behindProxy': 'true',
         'ntfy.proxyTrustedHosts': '192.0.2.10/32',
