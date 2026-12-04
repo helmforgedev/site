@@ -1155,7 +1155,7 @@ function getOutputBlockingReason(): string | null {
     return `Configuration blocked: ${invalidField.validationMessage ?? `set a valid value for ${invalidField.key}`}.`;
   }
 
-  if (currentValues['backup.enabled'] === 'true') {
+  if (selectedSlug === 'kafka' || currentValues['backup.enabled'] === 'true') {
     const missingFields = getGroups(selectedSlug)
       .flatMap((group) => group.fields)
       .filter(
@@ -1166,7 +1166,8 @@ function getOutputBlockingReason(): string | null {
       )
       .map((field) => field.key);
     if (missingFields.length > 0) {
-      return `Configuration blocked: set ${missingFields.join(' and ')} for backup workload identity.`;
+      const purpose = selectedSlug === 'kafka' ? '' : ' for backup workload identity';
+      return `Configuration blocked: set ${missingFields.join(' and ')}${purpose}.`;
     }
   }
 
