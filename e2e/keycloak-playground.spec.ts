@@ -9,6 +9,8 @@ test('Keycloak uses chart mode, real ingress fields and private TLS Secret refer
   await expect(output).toContainText('mode=production');
   await expect(output).toContainText('ingress.public.enabled=true');
   await expect(output).toContainText('proxy.headers=xforwarded');
+  await page.locator('input[data-field-key="proxy.trustedAddresses"]').fill('192.0.2.10,192.0.2.11');
+  await expect(output).toContainText("proxy.trustedAddresses='192.0.2.10\\,192.0.2.11'");
   await page.getByRole('button', { name: /Native TLS and private realm/i }).click();
   await expect(output).toContainText('https.existingSecret=keycloak-serving');
   await expect(output).toContainText('realmImport.existingSecret=keycloak-realms');

@@ -957,7 +957,7 @@ function quoteSetKey(key: string): string {
 
 function quoteSetValue(value: string): string {
   const helmEscaped = value.replace(/,/g, '\\,');
-  return /\s/.test(helmEscaped) ? `'${helmEscaped.replace(/'/g, "'\\''")}'` : helmEscaped;
+  return /[^a-zA-Z0-9_./:@%+=-]/.test(helmEscaped) ? `'${helmEscaped.replace(/'/g, "'\\''")}'` : helmEscaped;
 }
 
 function generateHelmOutput(): string {
