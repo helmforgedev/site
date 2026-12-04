@@ -406,7 +406,10 @@ test.describe('Playground', () => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="ntfy"]').click();
 
-    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('v2.32.0');
+    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('v2.38.1');
+    await page.getByRole('button', { name: 'Rate-limited proxy backend', exact: true }).click();
+    await expect(page.locator('#playground-code')).toContainText('ntfy.visitorRequests.burst=20');
+    await expect(page.locator('#playground-code')).toContainText('ntfy.proxyTrustedHosts=192.0.2.10/32');
     await page.locator('[data-section-toggle="Abuse Ban-Feed"]').click();
     await expect(page.locator('input[data-field-key="ntfy.banFeed.file"]')).toHaveValue('/var/cache/ntfy/ban.log');
     await expect(page.locator('input[data-field-key="ntfy.banFeed.threshold"]')).toHaveValue('100');
