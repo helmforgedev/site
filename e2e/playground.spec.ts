@@ -622,10 +622,10 @@ test.describe('Playground', () => {
 
     await page.locator('[data-section-toggle="Multi-Server"]').click();
     await expect(page.locator('#playground-code')).toContainText(
-      String.raw`phpmyadmin.hosts=mysql-primary.svc\,mysql-replica.svc`,
+      String.raw`phpmyadmin.hosts='mysql-primary.svc\,mysql-replica.svc'`,
     );
-    await expect(page.locator('#playground-code')).toContainText(String.raw`phpmyadmin.ports=3306\,3306`);
-    await expect(page.locator('#playground-code')).toContainText(String.raw`phpmyadmin.verboses=Primary\,Replica`);
+    await expect(page.locator('#playground-code')).toContainText(String.raw`phpmyadmin.ports='3306\,3306'`);
+    await expect(page.locator('#playground-code')).toContainText(String.raw`phpmyadmin.verboses='Primary\,Replica'`);
   });
 
   test('gitea database mode choices stay renderable', async ({ page }) => {
