@@ -694,6 +694,20 @@ export const scenarios: Record<string, { label: string; description: string; val
       },
     },
   ],
+  ntfy: [
+    {
+      label: 'Rate-limited proxy backend',
+      description:
+        'Use only behind a proxy that overwrites forwarded headers and is the only peer allowed to reach ntfy',
+      values: {
+        'ntfy.behindProxy': 'true',
+        'ntfy.proxyTrustedHosts': '192.0.2.10/32',
+        'ntfy.visitorRequests.enabled': 'true',
+        'ntfy.visitorRequests.burst': '20',
+        'ntfy.visitorRequests.replenishSeconds': '10',
+      },
+    },
+  ],
   mysql: [
     {
       label: 'Query diagnostics',
