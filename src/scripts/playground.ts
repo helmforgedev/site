@@ -957,7 +957,7 @@ function quoteSetKey(key: string): string {
 
 function quoteSetValue(value: string): string {
   const helmEscaped = value.replace(/,/g, '\\,');
-  return /\s/.test(helmEscaped) ? `'${helmEscaped.replace(/'/g, "'\\''")}'` : helmEscaped;
+  return /[^a-zA-Z0-9_./:@%+=-]/.test(helmEscaped) ? `'${helmEscaped.replace(/'/g, "'\\''")}'` : helmEscaped;
 }
 
 function generateHelmOutput(): string {
@@ -1155,6 +1155,30 @@ function getOutputBlockingReason(): string | null {
     return `Configuration blocked: ${invalidField.validationMessage ?? `set a valid value for ${invalidField.key}`}.`;
   }
 
+  if (selectedSlug === 'keycloak') {
+    if (
+      currentValues['https.enabled'] === 'true' &&
+      (Number(currentValues['https.port']) === 9000 || currentValues['hostname.hostname']?.startsWith('http://'))
+    ) {
+      return 'Configuration blocked: use a public HTTPS hostname and a listener port different from the management port (9000).';
+    }
+    if (currentValues['backup.enabled'] === 'true' && !currentValues['database.external.host']?.trim()) {
+      return 'Configuration blocked: set an external database host for backups.';
+    }
+
+    if (
+      currentValues.mode !== 'production' &&
+      (currentValues['https.enabled'] === 'true' || Number(currentValues.replicaCount) > 1)
+    ) {
+      return 'Configuration blocked: select production mode for native HTTPS or multiple replicas.';
+    }
+    if (currentValues['proxy.trustedAddresses']?.trim() && !currentValues['proxy.headers']) {
+      return 'Configuration blocked: select a proxy header mode for trusted proxy addresses.';
+    }
+    if (currentValues['https.enabled'] === 'true' && currentValues['ingress.public.enabled'] === 'true') {
+      return 'Configuration blocked: use the native TLS preset for direct access or the ingress preset for edge termination.';
+    }
+  }
   if (selectedSlug === 'grafana') {
     if (currentValues['oauth.enabled'] === 'true') {
       for (const key of ['grafana.rootUrl', 'oauth.authUrl', 'oauth.tokenUrl', 'oauth.apiUrl']) {
@@ -1188,7 +1212,7 @@ function getOutputBlockingReason(): string | null {
       return 'Configuration blocked: set the external database host and credential Secret.';
     }
   }
-  if (selectedSlug === 'grafana' || selectedSlug === 'kafka' || currentValues['backup.enabled'] === 'true') {
+  if (['grafana', 'keycloak', 'kafka'].includes(selectedSlug) || currentValues['backup.enabled'] === 'true') {
     const missingFields = getGroups(selectedSlug)
       .flatMap((group) => group.fields)
       .filter(
@@ -1199,7 +1223,10 @@ function getOutputBlockingReason(): string | null {
       )
       .map((field) => field.key);
     if (missingFields.length > 0) {
-      const purpose = currentValues['backup.enabled'] === 'true' ? ' for backup workload identity' : '';
+      const purpose =
+        currentValues['backup.enabled'] === 'true' && selectedSlug !== 'keycloak'
+          ? ' for backup workload identity'
+          : '';
       return `Configuration blocked: set ${missingFields.join(' and ')}${purpose}.`;
     }
   }
