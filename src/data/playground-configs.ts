@@ -10,6 +10,120 @@
 export const chartConfigs: Record<string, ChartConfig> = {
   grafana: [
     {
+      name: 'Authentication and provisioning',
+      fields: [
+        {
+          label: 'Generic OAuth',
+          key: 'oauth.enabled',
+          type: 'toggle',
+          default: 'false',
+          description: 'Sign in through an OAuth provider using PKCE',
+        },
+        {
+          label: 'OAuth credential Secret',
+          key: 'oauth.existingSecret',
+          type: 'text',
+          default: '',
+          description: 'Existing Secret with client-id and client-secret',
+          visibleWhen: {
+            'oauth.enabled': 'true',
+          },
+          requiredWhen: {
+            'oauth.enabled': 'true',
+          },
+        },
+        {
+          label: 'Authorization URL',
+          key: 'oauth.authUrl',
+          type: 'text',
+          default: '',
+          description: 'HTTPS authorization endpoint for browser redirects',
+          visibleWhen: {
+            'oauth.enabled': 'true',
+          },
+          requiredWhen: {
+            'oauth.enabled': 'true',
+          },
+        },
+        {
+          label: 'Token URL',
+          key: 'oauth.tokenUrl',
+          type: 'text',
+          default: '',
+          description: 'HTTPS token endpoint',
+          visibleWhen: {
+            'oauth.enabled': 'true',
+          },
+          requiredWhen: {
+            'oauth.enabled': 'true',
+          },
+        },
+        {
+          label: 'User info URL',
+          key: 'oauth.apiUrl',
+          type: 'text',
+          default: '',
+          description: 'HTTPS user information endpoint',
+          visibleWhen: {
+            'oauth.enabled': 'true',
+          },
+          requiredWhen: {
+            'oauth.enabled': 'true',
+          },
+        },
+        {
+          label: 'Register on first login',
+          key: 'oauth.allowSignUp',
+          type: 'toggle',
+          default: 'false',
+          description: 'Allow a new Grafana account on first login',
+          visibleWhen: {
+            'oauth.enabled': 'true',
+          },
+        },
+        {
+          label: 'Datasource provisioning Secret',
+          key: 'provisioning.datasourcesSecret',
+          type: 'text',
+          default: '',
+          description: 'Mount private datasource YAML files from an existing Secret',
+        },
+        {
+          label: 'Alerting provisioning Secret',
+          key: 'provisioning.alertingSecret',
+          type: 'text',
+          default: '',
+          description: 'Mount private alerting YAML files from an existing Secret',
+        },
+        {
+          label: 'Alerting peer discovery',
+          key: 'alertingHA.enabled',
+          type: 'toggle',
+          default: 'false',
+          description: 'Connect alerting replicas through a private headless Service',
+        },
+        {
+          label: 'Alerting peer port',
+          key: 'alertingHA.port',
+          type: 'number',
+          default: '9094',
+          description: 'TCP and UDP memberlist port',
+          min: 1024,
+          max: 65535,
+          visibleWhen: {
+            'alertingHA.enabled': 'true',
+          },
+        },
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+      ],
+    },
+    {
       name: 'Deployment topology',
       fields: [
         {
