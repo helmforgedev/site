@@ -1158,15 +1158,20 @@ function getOutputBlockingReason(): string | null {
   if (selectedSlug === 'grafana') {
     if (currentValues['oauth.enabled'] === 'true') {
       for (const key of ['grafana.rootUrl', 'oauth.authUrl', 'oauth.tokenUrl', 'oauth.apiUrl']) {
-        if (!/^https:\/\/[^/?#\s]+(\/[^\s]*)?$/.test(currentValues[key] ?? '')) {
-          return `Configuration blocked: set an HTTPS URL for ${key}.`;
+        const value = currentValues[key] ?? '';
+        try {
+          const url = new URL(value);
+          if (value.startsWith('https://') && !/\s/.test(value) && url.protocol === 'https:' && url.hostname) continue;
+        } catch {
+          // Incomplete URLs are expected while the user is typing.
         }
+        return `Configuration blocked: set an HTTPS URL for ${key}.`;
       }
     }
     const replicas = Number(currentValues.replicaCount);
     if (
       currentValues['alertingHA.enabled'] === 'true' &&
-      (replicas < 2 || currentValues['alertingHA.port'] === currentValues['grafana.port'])
+      (replicas < 2 || Number(currentValues['alertingHA.port']) === Number(currentValues['grafana.port']))
     ) {
       return 'Configuration blocked: alerting peer discovery requires multiple replicas and a separate port.';
     }
