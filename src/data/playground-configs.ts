@@ -11369,6 +11369,52 @@ export const chartConfigs: Record<string, ChartConfig> = {
   ],
   mysql: [
     {
+      name: 'Connections and diagnostics',
+      fields: [
+        {
+          label: 'Database listener port',
+          key: 'containerPorts.mysql',
+          type: 'number',
+          min: '1',
+          max: '65535',
+          default: '3306',
+          description: 'Port used by mysqld inside the Pod',
+        },
+        {
+          label: 'Client Service port',
+          key: 'service.port',
+          type: 'number',
+          min: '1',
+          max: '65535',
+          default: '3306',
+          description: 'Port used by clients and replicas through the Service',
+        },
+        {
+          label: 'Slow query table',
+          key: 'config.slowQueryLog.enabled',
+          type: 'toggle',
+          default: 'false',
+          description: 'Write slow statements to mysql.slow_log on each instance',
+        },
+        {
+          label: 'Slow query threshold (whole seconds)',
+          key: 'config.slowQueryLog.longQueryTime',
+          type: 'number',
+          min: '0',
+          max: '31536000',
+          default: '2',
+          description: 'Minimum execution time for slow query logging',
+        },
+        {
+          label: 'Kubernetes Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject Service environment variables into chart Pods',
+        },
+      ],
+    },
+    {
       name: 'General',
       fields: [
         {

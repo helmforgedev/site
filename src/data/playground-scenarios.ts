@@ -696,6 +696,11 @@ export const scenarios: Record<string, { label: string; description: string; val
   ],
   mysql: [
     {
+      label: 'Query diagnostics',
+      description: 'Collect slow statements with separate client and server ports',
+      values: { 'config.slowQueryLog.enabled': 'true', 'containerPorts.mysql': '13306', 'service.port': '3307' },
+    },
+    {
       label: 'Development',
       description: 'Minimal for local dev',
       values: {
