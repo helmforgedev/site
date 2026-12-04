@@ -1155,7 +1155,35 @@ function getOutputBlockingReason(): string | null {
     return `Configuration blocked: ${invalidField.validationMessage ?? `set a valid value for ${invalidField.key}`}.`;
   }
 
-  if (selectedSlug === 'kafka' || currentValues['backup.enabled'] === 'true') {
+  if (selectedSlug === 'grafana') {
+    if (currentValues['oauth.enabled'] === 'true') {
+      for (const key of ['grafana.rootUrl', 'oauth.authUrl', 'oauth.tokenUrl', 'oauth.apiUrl']) {
+        if (!/^https:\/\/[^/?#\s]+(\/[^\s]*)?$/.test(currentValues[key] ?? '')) {
+          return `Configuration blocked: set an HTTPS URL for ${key}.`;
+        }
+      }
+    }
+    const replicas = Number(currentValues.replicaCount);
+    if (
+      currentValues['alertingHA.enabled'] === 'true' &&
+      (replicas < 2 || currentValues['alertingHA.port'] === currentValues['grafana.port'])
+    ) {
+      return 'Configuration blocked: alerting peer discovery requires multiple replicas and a separate port.';
+    }
+    if (
+      replicas > 1 &&
+      (currentValues['database.type'] === 'sqlite3' || currentValues['persistence.enabled'] === 'true')
+    ) {
+      return 'Configuration blocked: use an external database and disable the default single-writer volume for multiple replicas.';
+    }
+    if (
+      currentValues['database.type'] !== 'sqlite3' &&
+      (!currentValues['database.host']?.trim() || !currentValues['database.existingSecret']?.trim())
+    ) {
+      return 'Configuration blocked: set the external database host and credential Secret.';
+    }
+  }
+  if (selectedSlug === 'grafana' || selectedSlug === 'kafka' || currentValues['backup.enabled'] === 'true') {
     const missingFields = getGroups(selectedSlug)
       .flatMap((group) => group.fields)
       .filter(
@@ -1166,7 +1194,7 @@ function getOutputBlockingReason(): string | null {
       )
       .map((field) => field.key);
     if (missingFields.length > 0) {
-      const purpose = selectedSlug === 'kafka' ? '' : ' for backup workload identity';
+      const purpose = currentValues['backup.enabled'] === 'true' ? ' for backup workload identity' : '';
       return `Configuration blocked: set ${missingFields.join(' and ')}${purpose}.`;
     }
   }

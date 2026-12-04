@@ -9,6 +9,34 @@ export interface PlaygroundScenario {
 }
 
 export const scenarios: Record<string, { label: string; description: string; values: Record<string, string> }[]> = {
+  grafana: [
+    {
+      label: 'Private OAuth workspace',
+      description: 'PKCE login and datasource provisioning from existing Secrets',
+      values: {
+        'grafana.rootUrl': 'https://grafana.example.com',
+        'oauth.enabled': 'true',
+        'oauth.existingSecret': 'grafana-oauth',
+        'oauth.authUrl': 'https://login.example.com/authorize',
+        'oauth.tokenUrl': 'https://login.example.com/token',
+        'oauth.apiUrl': 'https://login.example.com/userinfo',
+        'provisioning.datasourcesSecret': 'grafana-datasources',
+      },
+    },
+    {
+      label: 'Alerting cluster',
+      description: 'Two Grafana replicas sharing PostgreSQL with release-scoped alerting peers',
+      values: {
+        replicaCount: '2',
+        'alertingHA.enabled': 'true',
+        'database.type': 'postgres',
+        'database.host': 'postgres.database.svc',
+        'database.existingSecret': 'grafana-database',
+        'persistence.enabled': 'false',
+        'pdb.enabled': 'true',
+      },
+    },
+  ],
   kafka: [
     {
       label: 'Secure internal cluster',
