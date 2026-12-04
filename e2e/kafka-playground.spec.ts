@@ -13,4 +13,15 @@ test('Kafka presets export the TLS Secret and external broker endpoint', async (
   await expect(output).toContainText('externalAccess.enabled=true');
   await expect(output).toContainText('kafka.example.com');
   await expect(output).toContainText('192.0.2.0/24');
+  const secret = page.locator('input[data-field-key="security.tlsSecret"]');
+  await secret.fill('');
+  await expect(output).toContainText('Configuration blocked');
+  await expect(output).toContainText('security.tlsSecret');
+  await secret.fill('restored-node-tls');
+  await expect(output).toContainText('security.tlsSecret=restored-node-tls');
+  await page.locator('select[data-field-key="security.mode"]').selectOption('plaintext');
+  await expect(output).not.toContainText('externalAccess.enabled=true');
+  await expect(output).not.toContainText('kafka.example.com');
+  await expect(output).not.toContainText('192.0.2.0/24');
+  await expect(output).not.toContainText('Configuration blocked');
 });

@@ -16668,6 +16668,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           key: 'security.mode',
           type: 'select',
           options: ['plaintext', 'scram'],
+          valueActivationValues: { plaintext: { 'externalAccess.enabled': 'false' } },
           default: 'plaintext',
           description: 'SCRAM-SHA-512 over TLS for clients and mutual TLS for Kafka nodes (JVM)',
         },
@@ -16723,6 +16724,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'text',
           default: '',
           visibleWhen: { 'externalAccess.enabled': 'true' },
+          requiredWhen: { 'externalAccess.enabled': 'true' },
           description: 'Advertised DNS name covered by the node certificate',
         },
         {
@@ -16731,6 +16733,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'number',
           default: '',
           visibleWhen: { 'externalAccess.enabled': 'true' },
+          requiredWhen: { 'externalAccess.enabled': 'true' },
           description: 'Advertised LoadBalancer Service port',
         },
         {
@@ -16739,6 +16742,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'text',
           default: '',
           visibleWhen: { 'externalAccess.enabled': 'true', architecture: 'cluster' },
+          requiredWhen: { 'externalAccess.enabled': 'true', architecture: 'cluster' },
           description: 'Advertised DNS name covered by the node certificate',
         },
         {
@@ -16747,6 +16751,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'number',
           default: '',
           visibleWhen: { 'externalAccess.enabled': 'true', architecture: 'cluster' },
+          requiredWhen: { 'externalAccess.enabled': 'true', architecture: 'cluster' },
           description: 'Advertised LoadBalancer Service port',
         },
         {
@@ -16755,6 +16760,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'text',
           default: '',
           visibleWhen: { 'externalAccess.enabled': 'true', architecture: 'cluster' },
+          requiredWhen: { 'externalAccess.enabled': 'true', architecture: 'cluster' },
           description: 'Advertised DNS name covered by the node certificate',
         },
         {
@@ -16763,6 +16769,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'number',
           default: '',
           visibleWhen: { 'externalAccess.enabled': 'true', architecture: 'cluster' },
+          requiredWhen: { 'externalAccess.enabled': 'true', architecture: 'cluster' },
           description: 'Advertised LoadBalancer Service port',
         },
       ],
