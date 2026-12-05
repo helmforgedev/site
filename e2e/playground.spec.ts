@@ -1260,4 +1260,16 @@ test.describe('Playground', () => {
 
     await expect(page.locator('#playground-code')).toContainText('management.referrerPolicy=same-origin');
   });
+
+  test('RabbitMQ exposes resource requests and limits for its init container', async ({ page }) => {
+    await page.goto('/playground');
+    await page.locator('.playground-chart-btn[data-slug="rabbitmq"]').click();
+    await page.locator('[data-section-toggle="Cookie Permissions Init Container"]').click();
+    await page.locator('input[data-field-key="initContainerResources.requests.cpu"]').fill('10m');
+    await page.locator('input[data-field-key="initContainerResources.limits.memory"]').fill('32Mi');
+
+    const output = page.locator('#playground-code');
+    await expect(output).toContainText('initContainerResources.requests.cpu=10m');
+    await expect(output).toContainText('initContainerResources.limits.memory=32Mi');
+  });
 });
