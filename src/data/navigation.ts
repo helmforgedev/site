@@ -86,6 +86,7 @@ export const chartCategories: ChartCategory[] = [
       { label: 'Vaultwarden', href: '/docs/charts/vaultwarden', maturity: 'stable' },
       { label: 'Authelia', href: '/docs/charts/authelia', maturity: 'stable' },
       { label: 'OAuth2 Proxy', href: '/docs/charts/oauth2-proxy', maturity: 'stable' },
+      { label: 'Pomerium', href: '/docs/charts/pomerium', maturity: 'beta' },
       { label: 'SonarQube', href: '/docs/charts/sonarqube', maturity: 'stable' },
       { label: 'Gophish', href: '/docs/charts/gophish', maturity: 'stable' },
     ],
