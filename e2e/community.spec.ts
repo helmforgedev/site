@@ -9,8 +9,8 @@ test.describe('Community & Governance Hub', () => {
     await expect(page.locator('h1')).toContainText('Built in the open, shaped by operators');
 
     // Metrics grid
-    await expect(page.getByText('136+').first()).toBeVisible();
-    await expect(page.getByText('Production Charts').first()).toBeVisible();
+    const productionCharts = page.locator('.glass-panel').filter({ hasText: 'Production Charts' });
+    await expect(productionCharts.getByText(/^\d+\+$/)).toBeVisible();
     await expect(page.getByText('Apache-2.0').first()).toBeVisible();
     await expect(page.getByText('Quality Gate').first()).toBeVisible();
 

@@ -1212,7 +1212,7 @@ function getOutputBlockingReason(): string | null {
       return 'Configuration blocked: set the external database host and credential Secret.';
     }
   }
-  if (['grafana', 'keycloak', 'kafka'].includes(selectedSlug) || currentValues['backup.enabled'] === 'true') {
+  if (['grafana', 'keycloak', 'kafka', 'pomerium'].includes(selectedSlug) || currentValues['backup.enabled'] === 'true') {
     const missingFields = getGroups(selectedSlug)
       .flatMap((group) => group.fields)
       .filter(

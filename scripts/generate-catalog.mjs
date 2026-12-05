@@ -167,7 +167,7 @@ const COMPANION_DOCUMENTED_CHARTS = [
     description: 'Pomerium identity-aware access proxy for Kubernetes applications and services',
     maturity: 'beta',
     backup: false,
-    version: '1.0.0',
+    version: '0.1.0',
     appVersion: '0.34.2',
     category: 'security',
     keywords: ['pomerium', 'identity', 'access', 'oidc', 'proxy'],
