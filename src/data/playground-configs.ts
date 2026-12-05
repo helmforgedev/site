@@ -12557,6 +12557,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
           description: 'Pinned n8n image tag',
         },
         {
+          label: 'Kubernetes Service Environment Variables',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Enable only if custom containers depend on Kubernetes Service environment variables.',
+        },
+        {
           label: 'HTTP Listener Port',
           key: 'containerPorts.http',
           type: 'number',
@@ -12660,7 +12667,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'select',
           default: 'external',
           options: ['external', 'internal'],
-          description: 'External runs a dedicated runner sidecar',
+          description: 'External uses a runner sidecar. Internal uses the n8n default for Python support.',
         },
         {
           label: 'Broker Port',
