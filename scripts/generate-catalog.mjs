@@ -162,6 +162,18 @@ for (const entry of entries) {
 // Ensure documented charts that are in PR/companion branches remain in catalog
 const COMPANION_DOCUMENTED_CHARTS = [
   {
+    name: 'Pomerium',
+    slug: 'pomerium',
+    description: 'Pomerium identity-aware access proxy for Kubernetes applications and services',
+    maturity: 'beta',
+    backup: false,
+    version: '0.1.0',
+    appVersion: '0.34.2',
+    category: 'security',
+    keywords: ['pomerium', 'identity', 'access', 'oidc', 'proxy'],
+    hasValuesSchema: true,
+  },
+  {
     name: 'Grafana',
     slug: 'grafana',
     description: 'Grafana observability dashboards with declarative provisioning and guarded high availability.',
