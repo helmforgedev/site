@@ -37,6 +37,7 @@ export const chartCategories: ChartCategory[] = [
       { label: 'Memcached', href: '/docs/charts/memcached', maturity: 'stable' },
       { label: 'Attic', href: '/docs/charts/attic', maturity: 'beta' },
       { label: 'Qdrant', href: '/docs/charts/qdrant', maturity: 'stable' },
+      { label: 'Omnigraph', href: '/docs/charts/omnigraph', maturity: 'beta' },
       { label: 'ClickHouse', href: '/docs/charts/clickhouse', maturity: 'stable' },
     ],
   },

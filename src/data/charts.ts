@@ -1805,6 +1805,19 @@ export const charts: Chart[] = [
     icon: '/icons/charts/nautilus-trader.png',
   },
   {
+    name: 'Omnigraph',
+    slug: 'omnigraph',
+    description: 'Omnigraph object-storage-native graph database with typed schemas and branching',
+    maturity: 'beta',
+    backup: false,
+    version: '0.1.0',
+    appVersion: '0.18.0',
+    category: 'database',
+    keywords: ['omnigraph', 'graph', 'database', 'object-storage'],
+    hasValuesSchema: true,
+    icon: '/icons/charts/omnigraph.png',
+  },
+  {
     name: 'OpenHuman',
     slug: 'openhuman',
     description:

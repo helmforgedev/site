@@ -8,6 +8,114 @@
 // field definitions from values.schema.json.
 
 export const chartConfigs: Record<string, ChartConfig> = {
+  omnigraph: [
+    {
+      name: 'Storage and bootstrap',
+      fields: [
+        {
+          label: 'Storage Backend',
+          key: 'storage.type',
+          type: 'select',
+          options: ['local', 's3'],
+          default: 'local',
+          valueActivationValues: {
+            local: { 'bootstrap.enabled': 'true' },
+            s3: { 'bootstrap.enabled': 'false' },
+          },
+          description: 'Use a local volume or an S3 cluster root initialized with the Omnigraph CLI.',
+        },
+        {
+          label: 'Initialize Local Root',
+          key: 'bootstrap.enabled',
+          type: 'toggle',
+          default: 'true',
+          description: 'Apply a bundle on first start. S3 requires an applied root and this setting off.',
+        },
+        {
+          label: 'Existing Bundle ConfigMap',
+          key: 'bootstrap.existingConfigMap',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'storage.type': 'local', 'bootstrap.enabled': 'true' },
+          description: 'Optional cluster.yaml, schema, and actor policy. The default creates an empty cluster.',
+        },
+        {
+          label: 'Existing PVC',
+          key: 'storage.existingClaim',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'storage.type': 'local' },
+          description: 'Use a claim provisioned outside this release.',
+        },
+        {
+          label: 'PVC Capacity',
+          key: 'storage.size',
+          type: 'text',
+          default: '10Gi',
+          visibleWhen: { 'storage.type': 'local' },
+          description: 'Requested storage for a new claim.',
+        },
+        {
+          label: 'S3 Cluster Root',
+          key: 'storage.s3.uri',
+          type: 'text',
+          default: '',
+          pattern: '^s3://[^/]+/.+$',
+          visibleWhen: { 'storage.type': 's3' },
+          requiredWhen: { 'storage.type': 's3' },
+          description: 'URI of the applied cluster root, including its dedicated bucket prefix.',
+        },
+        {
+          label: 'S3 Region',
+          key: 'storage.s3.region',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'storage.type': 's3' },
+          requiredWhen: { 'storage.type': 's3' },
+          description: 'Region used for S3 requests.',
+        },
+        {
+          label: 'S3 Credentials Secret',
+          key: 'storage.s3.existingSecret',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'storage.type': 's3' },
+          description: 'Provide standard AWS credential keys or configure the ServiceAccount identity separately.',
+        },
+        {
+          label: 'Bearer Token Secret',
+          key: 'auth.existingSecret',
+          type: 'text',
+          default: '',
+          requiredWhen: { 'bootstrap.enabled': 'false' },
+          description: 'Secret holding the actor-to-token JSON map for an existing cluster policy.',
+        },
+      ],
+    },
+    {
+      name: 'HTTP Service',
+      fields: [
+        {
+          label: 'Listener Port',
+          key: 'containerPorts.http',
+          type: 'number',
+          min: 1024,
+          max: 65535,
+          default: '8080',
+          description: 'The port the Omnigraph process listens on.',
+        },
+        {
+          label: 'Service Port',
+          key: 'service.port',
+          type: 'number',
+          min: 1,
+          max: 65535,
+          default: '8080',
+          description: 'Client-facing port of the ClusterIP Service.',
+        },
+      ],
+    },
+  ],
   pomerium: [
     {
       name: 'Deployment',

@@ -1213,7 +1213,14 @@ function getOutputBlockingReason(): string | null {
     }
   }
   if (
-    ['grafana', 'keycloak', 'kafka', 'pomerium'].includes(selectedSlug) ||
+    selectedSlug === 'omnigraph' &&
+    currentValues['storage.type'] === 's3' &&
+    currentValues['bootstrap.enabled'] === 'true'
+  ) {
+    return 'Configuration blocked: disable local bootstrap for a pre-applied S3 root.';
+  }
+  if (
+    ['grafana', 'keycloak', 'kafka', 'omnigraph', 'pomerium'].includes(selectedSlug) ||
     currentValues['backup.enabled'] === 'true'
   ) {
     const missingFields = getGroups(selectedSlug)
