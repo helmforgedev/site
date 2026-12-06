@@ -162,6 +162,18 @@ for (const entry of entries) {
 // Ensure documented charts that are in PR/companion branches remain in catalog
 const COMPANION_DOCUMENTED_CHARTS = [
   {
+    name: 'Omnigraph',
+    slug: 'omnigraph',
+    description: 'Omnigraph object-storage-native graph database with typed schemas and branching',
+    maturity: 'beta',
+    backup: false,
+    version: '0.1.0',
+    appVersion: '0.18.0',
+    category: 'database',
+    keywords: ['omnigraph', 'graph', 'database', 'object-storage'],
+    hasValuesSchema: true,
+  },
+  {
     name: 'Pomerium',
     slug: 'pomerium',
     description: 'Pomerium identity-aware access proxy for Kubernetes applications and services',
