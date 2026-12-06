@@ -1314,6 +1314,7 @@ function coerceValue(key: string, value: string): boolean | number | string {
 
 function shouldPreserveString(key: string): boolean {
   return (
+    (selectedSlug === 'omnigraph' && getFieldConfig(key)?.type === 'text') ||
     /(^|\.)extraEnv\[\d+\]\.value$/.test(key) ||
     /(^|\.)env\[\d+\]\.value$/.test(key) ||
     /(^|\.)image\.tag$/.test(key) ||
@@ -1399,6 +1400,7 @@ function updateOutput() {
   }
   const blockingReason = getOutputBlockingReason();
   if (copyBtn) copyBtn.disabled = blockingReason !== null;
+  if (downloadBtn) downloadBtn.disabled = blockingReason !== null;
   if (shareBtn) shareBtn.disabled = blockingReason !== null;
 
   if (blockingReason) {
@@ -1584,7 +1586,7 @@ if (copyBtn) {
 // Download
 if (downloadBtn) {
   downloadBtn.addEventListener('click', () => {
-    if (!selectedSlug) return;
+    if (!selectedSlug || getOutputBlockingReason()) return;
     let content = '';
     let ext = 'yaml';
     if (outputMode === 'helm') {
