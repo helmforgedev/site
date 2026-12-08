@@ -689,7 +689,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: true,
     version: '2.1.2',
-    appVersion: '2.14.0',
+    appVersion: '2.16.0',
     category: 'skip-prediction',
     keywords: ['homarr', 'dashboard', 'self-hosted', 'homepage', 'kubernetes'],
     hasValuesSchema: true,

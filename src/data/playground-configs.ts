@@ -5252,7 +5252,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image tag',
           key: 'image.tag',
           type: 'text',
-          default: 'v2.14.0',
+          default: 'v2.16.0',
           description: 'Pinned official Pocket ID release',
         },
         {
