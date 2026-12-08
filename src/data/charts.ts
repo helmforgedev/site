@@ -702,7 +702,7 @@ export const charts: Chart[] = [
       'Hoppscotch Community Edition for Kubernetes — open-source API development platform with REST, GraphQL, and WebSocket support',
     maturity: 'stable',
     backup: false,
-    version: '1.1.20',
+    version: '1.1.22',
     appVersion: '2026.11.1',
     category: 'integration-delivery',
     keywords: ['hoppscotch', 'api', 'rest', 'graphql', 'websocket', 'developer-tools'],
