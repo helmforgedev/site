@@ -21945,6 +21945,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'General',
       fields: [
         {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: 'v5.9.4',
+          description: 'Pinned Dreeve server image tag',
+        },
+        {
           label: 'Import Mode',
           key: 'dreeve.importMode',
           type: 'select',
