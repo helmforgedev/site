@@ -1522,7 +1522,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.2.2',
-    appVersion: '5.9.1',
+    appVersion: '5.9.4',
     category: 'skip-prediction',
     keywords: ['strava', 'fitness', 'statistics', 'dashboard', 'cycling', 'running', 'self-hosted'],
     hasValuesSchema: true,
