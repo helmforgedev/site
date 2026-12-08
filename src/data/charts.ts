@@ -864,7 +864,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.2.9',
-    appVersion: '1.8.2',
+    appVersion: '1.9.0',
     category: 'monitoring-logging',
     keywords: ['analytics', 'web-analytics', 'privacy', 'liwan', 'duckdb', 'self-hosted'],
     hasValuesSchema: true,
