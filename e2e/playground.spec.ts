@@ -339,7 +339,7 @@ test.describe('Playground', () => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="certimate"]').click();
 
-    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('v0.4.32');
+    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('v0.4.39');
     await expect(page.locator('input[data-field-key="persistence.size"]')).toHaveValue('10Gi');
   });
 
