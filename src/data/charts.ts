@@ -1917,7 +1917,7 @@ export const charts: Chart[] = [
     description: 'WebODM aerial imagery processing with persistent workers and optional GPU acceleration',
     maturity: 'beta',
     backup: false,
-    version: '1.1.6',
+    version: '1.1.8',
     appVersion: '4.1.1',
     category: 'ai-machine-learning',
     keywords: ['webodm', 'photogrammetry', 'drones', 'geospatial', 'kubernetes'],
