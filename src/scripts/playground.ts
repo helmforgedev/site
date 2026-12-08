@@ -900,7 +900,7 @@ function getChangedValues(): { key: string; value: string; defaultValue: string 
         if (val !== undefined && val !== '') {
           addChange(field.key, val, field.default);
         }
-      } else if (val !== undefined && val !== field.default && val !== '') {
+      } else if (val !== undefined && val !== '' && (field.emitDefault === true || val !== field.default)) {
         if (field.enables && currentValues[field.enables] === 'true') {
           addChange(field.enables, 'true', 'false');
         }

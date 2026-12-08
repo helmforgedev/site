@@ -19307,6 +19307,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           key: 'image.tag',
           type: 'text',
           default: 'v1.20.3',
+          emitDefault: true,
           description: 'Pinned Qdrant image tag',
         },
         {
