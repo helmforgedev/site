@@ -12266,6 +12266,14 @@ export const chartConfigs: Record<string, ChartConfig> = {
           description: 'Existing Secret containing tls.crt, tls.key, and ca.crt',
         },
         {
+          label: 'Expected TLS Peer Name',
+          key: 'tls.expectedPeerName',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'tls.enabled': 'true' },
+          description: 'DNS name or IP address in the peer certificate. Leave blank to verify the connection address.',
+        },
+        {
           label: 'Redis Config',
           key: 'config.redis',
           type: 'text',

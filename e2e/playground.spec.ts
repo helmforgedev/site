@@ -498,6 +498,8 @@ test.describe('Playground', () => {
 
     await page.locator('[data-section-toggle="Memory and Security"]').click();
     const tls = page.locator('button[data-field-key="tls.enabled"]');
+    const peerName = page.locator('input[data-field-key="tls.expectedPeerName"]');
+    await expect(peerName).toHaveCount(0);
     await tls.click();
     await expect(code).toContainText('set the existing Redis TLS Secret');
     await expect(copy).toBeDisabled();
@@ -507,9 +509,20 @@ test.describe('Playground', () => {
     await expect(code).toContainText('tls.existingSecret=redis-tls');
     await expect(copy).toBeEnabled();
 
+    await page.locator('[data-output="values"]').click();
+    await expect(peerName).toHaveValue('');
+    await expect(code).not.toContainText('expectedPeerName');
+    for (const identity of ['redis.example.test', '192.0.2.10']) {
+      await peerName.fill(identity);
+      await expect(code).toContainText(`expectedPeerName: ${identity}`);
+      await expect(copy).toBeEnabled();
+    }
+
     await tls.click();
+    await expect(peerName).toHaveCount(0);
     for (const topology of ['standalone', 'replication', 'sentinel']) {
       await architecture.selectOption(topology);
+      await expect(code).not.toContainText('expectedPeerName');
       await expect(copy).toBeEnabled();
     }
   });
