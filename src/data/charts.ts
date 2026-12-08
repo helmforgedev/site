@@ -660,7 +660,7 @@ export const charts: Chart[] = [
     description: 'A Helm chart for deploying Heimdall application dashboard on Kubernetes',
     maturity: 'stable',
     backup: true,
-    version: '1.2.2',
+    version: '1.2.3',
     appVersion: '2.8.5',
     category: 'skip-prediction',
     keywords: ['heimdall', 'dashboard', 'homepage', 'launcher', 'self-hosted'],
