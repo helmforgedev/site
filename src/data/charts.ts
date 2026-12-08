@@ -1785,7 +1785,7 @@ export const charts: Chart[] = [
     maturity: 'beta',
     backup: false,
     version: '1.1.1',
-    appVersion: '10.52',
+    appVersion: '10.53',
     category: 'integration-delivery',
     keywords: ['interactive-brokers', 'ib-gateway', 'algorithmic-trading', 'fintech', 'kubernetes'],
     hasValuesSchema: true,
