@@ -771,7 +771,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.3.2',
-    appVersion: '0.35.0',
+    appVersion: '0.36.0',
     category: 'skip-prediction',
     keywords: ['bookmarks', 'read-later', 'archiving', 'karakeep', 'self-hosted'],
     hasValuesSchema: true,
