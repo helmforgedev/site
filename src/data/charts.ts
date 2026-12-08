@@ -1745,7 +1745,7 @@ export const charts: Chart[] = [
     maturity: 'beta',
     backup: false,
     version: '1.0.4',
-    appVersion: '2026.7.6',
+    appVersion: '2026.7.7',
     category: 'skip-prediction',
     keywords: ['discourse', 'forum', 'community', 'discussion', 'kubernetes'],
     hasValuesSchema: true,
