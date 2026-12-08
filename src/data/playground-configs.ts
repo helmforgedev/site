@@ -7111,6 +7111,40 @@ export const chartConfigs: Record<string, ChartConfig> = {
       ],
     },
     {
+      name: 'Listener ports',
+      collapsible: true,
+      fields: [
+        {
+          label: 'HTTP listener',
+          key: 'containerPorts.http',
+          type: 'number',
+          default: '',
+          description: 'Override the HTTP listener. Leave empty to inherit the HTTP Service port.',
+        },
+        {
+          label: 'Native TCP listener',
+          key: 'containerPorts.tcp',
+          type: 'number',
+          default: '',
+          description: 'Override the native TCP listener. Leave empty to inherit the TCP Service port.',
+        },
+        {
+          label: 'Interserver listener',
+          key: 'containerPorts.interserver',
+          type: 'number',
+          default: '',
+          description: 'Override the server-to-server HTTP listener.',
+        },
+        {
+          label: 'Metrics listener',
+          key: 'containerPorts.metrics',
+          type: 'number',
+          default: '',
+          description: 'Override the Prometheus listener when metrics are enabled.',
+        },
+      ],
+    },
+    {
       name: 'Storage',
       fields: [
         {
