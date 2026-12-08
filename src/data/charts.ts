@@ -244,7 +244,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.1.24',
-    appVersion: '0.70.4',
+    appVersion: '0.71.1',
     category: 'monitoring-logging',
     keywords: ['monitoring', 'change-detection', 'website-monitoring', 'notifications', 'self-hosted'],
     hasValuesSchema: true,
