@@ -6733,6 +6733,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           key: 'image.tag',
           type: 'text',
           default: 'v0.4.39',
+          emitDefault: true,
           description: 'Pinned Certimate image tag',
         },
         {
