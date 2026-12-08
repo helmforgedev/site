@@ -812,7 +812,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: true,
     version: '1.6.1',
-    appVersion: '1.30.1',
+    appVersion: '1.30.2',
     category: 'storage',
     keywords: ['komga', 'comics', 'manga', 'media-server', 'opds', 'self-hosted'],
     hasValuesSchema: true,
