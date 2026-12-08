@@ -1038,6 +1038,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Server',
       fields: [
         {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: 'v1.2.4',
+          description: 'Pinned Stalwart server image tag',
+        },
+        {
           label: 'Replicas',
           key: 'replicaCount',
           type: 'number',
