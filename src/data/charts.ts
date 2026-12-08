@@ -1388,7 +1388,7 @@ export const charts: Chart[] = [
     description: 'Qdrant vector database',
     maturity: 'stable',
     backup: false,
-    version: '1.0.9',
+    version: '1.0.10',
     appVersion: '1.20.3',
     category: 'database',
     keywords: ['qdrant', 'kubernetes', 'helm'],
