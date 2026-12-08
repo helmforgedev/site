@@ -95,7 +95,7 @@ export const charts: Chart[] = [
     description: 'Appwrite self-hosted backend-as-a-service platform with MariaDB and Redis',
     maturity: 'stable',
     backup: true,
-    version: '2.1.5',
+    version: '2.1.6',
     appVersion: '2.7.5',
     category: 'integration-delivery',
     keywords: ['appwrite', 'baas', 'backend', 'api', 'database', 'authentication', 'storage', 'functions'],
