@@ -1603,7 +1603,7 @@ export const charts: Chart[] = [
       'Umami privacy-first web analytics with PostgreSQL, Gateway API, External Secrets, backups, and production controls',
     maturity: 'stable',
     backup: true,
-    version: '2.4.8',
+    version: '2.4.11',
     appVersion: '3.5.1',
     category: 'monitoring-logging',
     keywords: [
