@@ -811,6 +811,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Application',
       fields: [
         {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: 'v2.2.1',
+          description: 'Pinned Transmute image tag',
+        },
+        {
           label: 'Public URL',
           key: 'config.appUrl',
           type: 'text',
