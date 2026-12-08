@@ -395,7 +395,7 @@ export const charts: Chart[] = [
       'Docmost collaborative wiki and documentation software with PostgreSQL, Redis, local storage, and optional S3',
     maturity: 'stable',
     backup: true,
-    version: '1.4.10',
+    version: '1.4.12',
     appVersion: '0.98.1',
     category: 'skip-prediction',
     keywords: ['docmost', 'wiki', 'documentation', 'knowledge-base', 'collaboration', 'postgres', 'redis'],
