@@ -1468,7 +1468,7 @@ export const charts: Chart[] = [
       'Private SiYuan knowledge workspace with retained authentication, restricted runtime and persistent recovery.',
     maturity: 'stable',
     backup: false,
-    version: '1.0.7',
+    version: '1.0.8',
     appVersion: '3.8.12',
     category: 'skip-prediction',
     keywords: ['siyuan', 'notes', 'knowledge', 'workspace'],
