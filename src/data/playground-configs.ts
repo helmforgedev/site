@@ -4339,7 +4339,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image tag',
           key: 'image.tag',
           type: 'text',
-          default: 'v2.62.2',
+          default: 'v2.71.0',
           description: 'Official image pinned by immutable digest',
         },
         {
