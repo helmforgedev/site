@@ -1575,7 +1575,7 @@ export const charts: Chart[] = [
       'Production-ready Helm chart for Transmute, a self-hosted file conversion platform with persistent storage and OIDC.',
     maturity: 'stable',
     backup: false,
-    version: '2.0.1',
+    version: '2.0.2',
     appVersion: 'v2.2.1',
     category: 'skip-prediction',
     keywords: ['transmute', 'transcoding', 'video', 'audio', 'ffmpeg', 'media', 'converter', 'oidc'],
