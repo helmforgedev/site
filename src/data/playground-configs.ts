@@ -22604,7 +22604,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '3.11.4',
+          default: '3.11.6',
           description: 'Pinned official Matterbridge image tag',
         },
         {
