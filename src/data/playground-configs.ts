@@ -2516,6 +2516,26 @@ export const chartConfigs: Record<string, ChartConfig> = {
   ],
   webodm: [
     {
+      name: 'Application image',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: '4.1.1',
+          description: 'Set the matching image digest when overriding this tag',
+        },
+        {
+          label: 'Image digest',
+          key: 'image.digest',
+          type: 'text',
+          default: 'sha256:ccdd3d46cbc5b5517d19238ba980642468a668e68532ba1bb0434a1450bc10da',
+          description: 'Immutable manifest digest for the selected WebODM tag',
+        },
+      ],
+    },
+    {
       name: 'Application and workers',
       fields: [
         {

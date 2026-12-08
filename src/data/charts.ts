@@ -1918,7 +1918,7 @@ export const charts: Chart[] = [
     maturity: 'beta',
     backup: false,
     version: '1.1.6',
-    appVersion: '4.0.1',
+    appVersion: '4.1.1',
     category: 'ai-machine-learning',
     keywords: ['webodm', 'photogrammetry', 'drones', 'geospatial', 'kubernetes'],
     hasValuesSchema: true,
