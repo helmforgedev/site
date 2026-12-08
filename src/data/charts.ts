@@ -1878,7 +1878,7 @@ export const charts: Chart[] = [
       'RustFS S3-compatible object storage with standalone, distributed cluster, and bucket/site replication support',
     maturity: 'alpha',
     backup: false,
-    version: '1.2.1',
+    version: '1.2.2',
     appVersion: '1.0.7',
     category: 'storage',
     keywords: ['rustfs', 's3', 'storage', 'object-storage', 'cluster', 'replication'],
