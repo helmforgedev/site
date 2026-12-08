@@ -1628,7 +1628,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: true,
     version: '1.6.4',
-    appVersion: '2.5.12',
+    appVersion: '2.5.13',
     category: 'monitoring-logging',
     keywords: ['uptime', 'monitoring', 'status-page', 'health-check', 'self-hosted'],
     hasValuesSchema: true,
