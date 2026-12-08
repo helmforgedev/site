@@ -1604,7 +1604,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: true,
     version: '2.4.8',
-    appVersion: '3.5.0',
+    appVersion: '3.5.1',
     category: 'monitoring-logging',
     keywords: [
       'analytics',

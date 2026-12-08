@@ -22450,6 +22450,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'General',
       fields: [
         {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: '3.5.1',
+          description: 'Pinned Umami application image tag',
+        },
+        {
           label: 'Disable Telemetry',
           key: 'umami.disableTelemetry',
           type: 'toggle',
