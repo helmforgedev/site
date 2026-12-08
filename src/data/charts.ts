@@ -409,7 +409,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.1.4',
-    appVersion: '3.4.0',
+    appVersion: '3.4.2',
     category: 'integration-delivery',
     keywords: ['docuseal', 'electronic-signature', 'documents', 'pdf', 'self-hosted'],
     hasValuesSchema: true,
