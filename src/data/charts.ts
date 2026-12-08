@@ -731,7 +731,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.0.13',
-    appVersion: '2.580.2',
+    appVersion: '2.580.3',
     category: 'integration-delivery',
     keywords: ['jenkins', 'ci', 'cd', 'automation', 'devops', 'pipeline', 'jcasc', 'kubernetes'],
     hasValuesSchema: true,
