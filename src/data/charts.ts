@@ -344,7 +344,7 @@ export const charts: Chart[] = [
       'Private location history with native administrator provisioning, PostGIS, queued GPX imports and retained encryption keys.',
     maturity: 'stable',
     backup: false,
-    version: '1.1.3',
+    version: '1.1.4',
     appVersion: '1.24.0',
     category: 'skip-prediction',
     keywords: ['dawarich', 'location', 'gps', 'postgis'],
