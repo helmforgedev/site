@@ -450,7 +450,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: true,
     version: '1.4.2',
-    appVersion: '11.4.13',
+    appVersion: '11.4.14',
     category: 'integration-delivery',
     keywords: ['drupal', 'cms', 'php', 'apache', 'mysql', 'sqlite'],
     hasValuesSchema: true,
