@@ -1706,7 +1706,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.2.2',
-    appVersion: '3.9.7',
+    appVersion: '3.10.0',
     category: 'database',
     keywords: ['zookeeper', 'coordination', 'distributed-systems', 'quorum', 'apache'],
     hasValuesSchema: true,
