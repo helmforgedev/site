@@ -824,7 +824,7 @@ export const charts: Chart[] = [
     description: 'Kubernetes and OpenShift MCP server in HTTP mode',
     maturity: 'stable',
     backup: false,
-    version: '1.1.1',
+    version: '1.1.2',
     appVersion: '0.2.0',
     category: 'integration-delivery',
     keywords: ['kubernetes-mcp-server', 'kubernetes', 'helm'],
