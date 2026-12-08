@@ -703,7 +703,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.1.20',
-    appVersion: '2026.11.0',
+    appVersion: '2026.11.1',
     category: 'integration-delivery',
     keywords: ['hoppscotch', 'api', 'rest', 'graphql', 'websocket', 'developer-tools'],
     hasValuesSchema: true,
