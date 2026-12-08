@@ -518,6 +518,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Storage topology',
       fields: [
         {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: '1.0.7',
+          description: 'Pinned RustFS server image tag',
+        },
+        {
           label: 'Architecture',
           key: 'architecture',
           type: 'select',
