@@ -1771,7 +1771,7 @@ export const charts: Chart[] = [
     description: 'Production-ready Ghostfolio wealth management with PostgreSQL, Redis, OIDC, and immutable secrets',
     maturity: 'beta',
     backup: false,
-    version: '1.1.7',
+    version: '1.1.9',
     appVersion: '3.103.0',
     category: 'skip-prediction',
     keywords: ['ghostfolio', 'wealth-management', 'portfolio', 'finance', 'kubernetes'],
