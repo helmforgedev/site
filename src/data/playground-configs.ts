@@ -10090,6 +10090,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'General',
       fields: [
         {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: '3.10.0',
+          description: 'Pinned ZooKeeper server image tag',
+        },
+        {
           label: 'Replicas',
           key: 'replicaCount',
           type: 'number',
