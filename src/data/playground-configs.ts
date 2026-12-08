@@ -13112,7 +13112,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: 'v2.38.1',
+          default: 'v2.38.3',
           description: 'Pinned ntfy image tag',
         },
         {
