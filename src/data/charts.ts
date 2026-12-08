@@ -422,7 +422,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: true,
     version: '1.2.26',
-    appVersion: '24.0.3',
+    appVersion: '24.0.4',
     category: 'integration-delivery',
     keywords: ['dolibarr', 'erp', 'crm', 'php', 'mysql', 'mariadb'],
     hasValuesSchema: true,
