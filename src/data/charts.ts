@@ -838,7 +838,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '2.1.2',
-    appVersion: '1.13.3',
+    appVersion: '1.13.5',
     category: 'ai-machine-learning',
     keywords: ['langflow', 'kubernetes', 'helm'],
     hasValuesSchema: true,
