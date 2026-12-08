@@ -7891,7 +7891,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '6.78.0',
+          default: '6.81.2',
           description: 'Ghost image tag',
         },
         {
