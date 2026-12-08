@@ -1705,7 +1705,7 @@ export const charts: Chart[] = [
     description: 'Apache ZooKeeper Helm chart for production-ready replicated coordination ensembles',
     maturity: 'stable',
     backup: false,
-    version: '1.2.2',
+    version: '2.0.0',
     appVersion: '3.10.0',
     category: 'database',
     keywords: ['zookeeper', 'coordination', 'distributed-systems', 'quorum', 'apache'],
