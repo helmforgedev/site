@@ -1744,7 +1744,7 @@ export const charts: Chart[] = [
     description: 'Experimental Discourse community platform deployment using the official upstream ESR image',
     maturity: 'beta',
     backup: false,
-    version: '1.0.4',
+    version: '1.0.6',
     appVersion: '2026.7.7',
     category: 'skip-prediction',
     keywords: ['discourse', 'forum', 'community', 'discussion', 'kubernetes'],
