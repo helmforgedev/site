@@ -1325,6 +1325,7 @@ function coerceValue(key: string, value: string): boolean | number | string {
 function shouldPreserveString(key: string): boolean {
   return (
     (selectedSlug === 'omnigraph' && getFieldConfig(key)?.type === 'text') ||
+    (selectedSlug === 'redis' && (key === 'tls.existingSecret' || key === 'tls.expectedPeerName')) ||
     /(^|\.)extraEnv\[\d+\]\.value$/.test(key) ||
     /(^|\.)env\[\d+\]\.value$/.test(key) ||
     /(^|\.)image\.tag$/.test(key) ||

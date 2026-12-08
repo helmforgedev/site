@@ -498,12 +498,13 @@ test.describe('Playground', () => {
 
     await page.locator('[data-section-toggle="Memory and Security"]').click();
     const tls = page.locator('button[data-field-key="tls.enabled"]');
+    const secret = page.locator('input[data-field-key="tls.existingSecret"]');
     const peerName = page.locator('input[data-field-key="tls.expectedPeerName"]');
     await expect(peerName).toHaveCount(0);
     await tls.click();
     await expect(code).toContainText('set the existing Redis TLS Secret');
     await expect(copy).toBeDisabled();
-    await page.locator('input[data-field-key="tls.existingSecret"]').fill('redis-tls');
+    await secret.fill('redis-tls');
     await expect(code).toContainText('architecture=cluster');
     await expect(code).toContainText('tls.enabled=true');
     await expect(code).toContainText('tls.existingSecret=redis-tls');
@@ -512,9 +513,21 @@ test.describe('Playground', () => {
     await page.locator('[data-output="values"]').click();
     await expect(peerName).toHaveValue('');
     await expect(code).not.toContainText('expectedPeerName');
+
+    await secret.fill('00123');
+    await peerName.fill('00124');
+    await expect(code).toContainText('existingSecret: "00123"');
+    await expect(code).toContainText('expectedPeerName: "00124"');
+    await page.locator('[data-output="helm"]').click();
+    await expect(code).toContainText('--set-string tls.existingSecret=00123');
+    await expect(code).toContainText('--set-string tls.expectedPeerName=00124');
+
+    await page.locator('[data-output="values"]').click();
+    await secret.fill('redis-tls');
+    await expect(code).toContainText('existingSecret: "redis-tls"');
     for (const identity of ['redis.example.test', '192.0.2.10']) {
       await peerName.fill(identity);
-      await expect(code).toContainText(`expectedPeerName: ${identity}`);
+      await expect(code).toContainText(`expectedPeerName: "${identity}"`);
       await expect(copy).toBeEnabled();
     }
 
