@@ -1,6 +1,19 @@
 import { test, expect } from '@playwright/test';
+import { charts } from '../src/data/charts';
 
 test.describe('Docs Components', () => {
+  test('chart overview lists every chart in the generated catalog', async ({ page }) => {
+    await page.goto('/docs/charts');
+    const main = page.locator('#main-content');
+    await expect(main.getByText(`${charts.length} production-ready Helm charts`, { exact: true })).toBeVisible();
+
+    const listedPaths = await main
+      .locator('table a[href^="/docs/charts/"]')
+      .evaluateAll((links) => links.map((link) => (link.getAttribute('href') ?? '').replace(/\/$/, '')));
+    const catalogPaths = charts.map(({ slug }) => `/docs/charts/${slug}`).sort();
+    expect([...new Set(listedPaths)].sort()).toEqual(catalogPaths);
+  });
+
   test('DocsTabs switches between tabs', async ({ page }) => {
     await page.goto('/docs/charts/postgresql');
     const tabGroup = page.locator('[role="tablist"]').first();
