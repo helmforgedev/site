@@ -229,7 +229,7 @@ test.describe('Playground', () => {
   test('minecraft uses its verified image tag', async ({ page }) => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="minecraft"]').click();
-    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('2026.11.1');
+    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('2026.12.0');
     await expect(page.locator('#playground-code')).not.toContainText('2026.11.0');
   });
   test('minecraft backup workload identity supports EKS Pod Identity and IRSA', async ({ page }) => {
