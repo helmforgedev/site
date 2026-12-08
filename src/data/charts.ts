@@ -1680,7 +1680,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: true,
     version: '1.3.16',
-    appVersion: '2.6.18',
+    appVersion: '2.6.19',
     category: 'skip-prediction',
     keywords: ['wallabag', 'read-it-later', 'bookmarks', 'articles', 'self-hosted'],
     hasValuesSchema: true,

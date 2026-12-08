@@ -22489,6 +22489,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'General',
       fields: [
         {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: '2.6.19',
+          description: 'Pinned Wallabag application image tag',
+        },
+        {
           label: 'Domain Name',
           key: 'wallabag.domainName',
           type: 'text',
