@@ -29,7 +29,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: true,
     version: '1.5.7',
-    appVersion: '1.0.0',
+    appVersion: '1.0.2',
     category: 'networking',
     keywords: ['adguard', 'dns', 'ad-blocking', 'tracker-blocking', 'dhcp', 'dns-over-https', 'dns-over-tls'],
     hasValuesSchema: true,
