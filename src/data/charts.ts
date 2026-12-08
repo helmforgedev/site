@@ -190,7 +190,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.3.3',
-    appVersion: '1.21.3',
+    appVersion: '1.22.2',
     category: 'networking',
     keywords: ['bulwark', 'webmail', 'jmap', 'stalwart', 'kubernetes'],
     hasValuesSchema: true,
