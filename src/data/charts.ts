@@ -1469,7 +1469,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.0.7',
-    appVersion: '3.8.11',
+    appVersion: '3.8.12',
     category: 'skip-prediction',
     keywords: ['siyuan', 'notes', 'knowledge', 'workspace'],
     hasValuesSchema: true,

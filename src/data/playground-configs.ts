@@ -5661,7 +5661,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image tag',
           key: 'image.tag',
           type: 'text',
-          default: 'v3.8.11',
+          default: 'v3.8.12',
           description: 'Pinned official SiYuan release',
         },
         {
