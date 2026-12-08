@@ -1784,7 +1784,7 @@ export const charts: Chart[] = [
     description: 'Secure singleton deployment of Interactive Brokers Gateway and IBC',
     maturity: 'beta',
     backup: false,
-    version: '1.1.1',
+    version: '1.1.2',
     appVersion: '10.53',
     category: 'integration-delivery',
     keywords: ['interactive-brokers', 'ib-gateway', 'algorithmic-trading', 'fintech', 'kubernetes'],
