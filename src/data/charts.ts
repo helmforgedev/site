@@ -230,7 +230,7 @@ export const charts: Chart[] = [
       'Self-hosted SSL certificate automation platform for issuing, deploying, renewing, and monitoring certificates',
     maturity: 'stable',
     backup: false,
-    version: '1.0.13',
+    version: '1.0.14',
     appVersion: '0.4.39',
     category: 'security',
     keywords: ['certificates', 'acme', 'tls', 'ssl', 'automation', 'self-hosted', 'kubernetes'],
