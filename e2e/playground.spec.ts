@@ -339,8 +339,9 @@ test.describe('Playground', () => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="certimate"]').click();
 
-    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('v0.4.32');
+    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('v0.4.39');
     await expect(page.locator('input[data-field-key="persistence.size"]')).toHaveValue('10Gi');
+    await expect(page.locator('#playground-code')).toContainText('image.tag=v0.4.39');
   });
 
   test('netbird defaults stay aligned with the chart', async ({ page }) => {
