@@ -12001,7 +12001,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '8.10.2',
+          default: '8.12.1',
           description: 'Pinned Redis image tag',
         },
         {
@@ -12010,7 +12010,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'select',
           default: 'standalone',
           options: ['standalone', 'replication', 'sentinel', 'cluster'],
-          description: 'Deployment architecture',
+          description: 'Cluster requires TLS or a NetworkPolicy enforced by the Kubernetes network plugin.',
         },
         {
           label: 'Replication Replicas',
@@ -12197,7 +12197,8 @@ export const chartConfigs: Record<string, ChartConfig> = {
           key: 'networkPolicy.enabled',
           type: 'toggle',
           default: 'false',
-          description: 'Restrict ingress to Redis and Sentinel pods',
+          description:
+            'Restrict ingress to Redis and Sentinel. In Cluster mode, only peers from this release can reach the bus.',
         },
         {
           label: 'Same Namespace Clients',
@@ -12255,6 +12256,22 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'toggle',
           default: 'false',
           description: 'Enable Redis TLS',
+        },
+        {
+          label: 'TLS Secret',
+          key: 'tls.existingSecret',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'tls.enabled': 'true' },
+          description: 'Existing Secret containing tls.crt, tls.key, and ca.crt',
+        },
+        {
+          label: 'Expected TLS Peer Name',
+          key: 'tls.expectedPeerName',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'tls.enabled': 'true' },
+          description: 'DNS name or IP address in the peer certificate. Leave blank to verify the connection address.',
         },
         {
           label: 'Redis Config',

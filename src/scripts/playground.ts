@@ -1220,6 +1220,15 @@ function getOutputBlockingReason(): string | null {
   ) {
     return 'Configuration blocked: disable local bootstrap for a pre-applied S3 root.';
   }
+  if (selectedSlug === 'redis') {
+    const tlsEnabled = currentValues['tls.enabled'] === 'true';
+    if (currentValues.architecture === 'cluster' && !tlsEnabled && currentValues['networkPolicy.enabled'] !== 'true') {
+      return 'Configuration blocked: Redis Cluster requires TLS or a NetworkPolicy enforced by the Kubernetes network plugin.';
+    }
+    if (tlsEnabled && !currentValues['tls.existingSecret']?.trim()) {
+      return 'Configuration blocked: set the existing Redis TLS Secret.';
+    }
+  }
   if (
     ['grafana', 'keycloak', 'kafka', 'omnigraph', 'pomerium'].includes(selectedSlug) ||
     currentValues['backup.enabled'] === 'true'
@@ -1316,6 +1325,7 @@ function coerceValue(key: string, value: string): boolean | number | string {
 function shouldPreserveString(key: string): boolean {
   return (
     (selectedSlug === 'omnigraph' && getFieldConfig(key)?.type === 'text') ||
+    (selectedSlug === 'redis' && (key === 'tls.existingSecret' || key === 'tls.expectedPeerName')) ||
     /(^|\.)extraEnv\[\d+\]\.value$/.test(key) ||
     /(^|\.)env\[\d+\]\.value$/.test(key) ||
     /(^|\.)image\.tag$/.test(key) ||
