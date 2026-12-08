@@ -1627,7 +1627,7 @@ export const charts: Chart[] = [
       'Uptime Kuma self-hosted monitoring with HTTP/TCP/DNS/Ping checks, notifications, status pages, and optional MariaDB',
     maturity: 'stable',
     backup: true,
-    version: '1.6.4',
+    version: '1.6.5',
     appVersion: '2.5.13',
     category: 'monitoring-logging',
     keywords: ['uptime', 'monitoring', 'status-page', 'health-check', 'self-hosted'],
