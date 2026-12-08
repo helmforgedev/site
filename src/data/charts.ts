@@ -811,7 +811,7 @@ export const charts: Chart[] = [
       'Komga media server for comics and manga with persistent SQLite storage, library management, and S3 backup',
     maturity: 'stable',
     backup: true,
-    version: '1.6.1',
+    version: '1.6.2',
     appVersion: '1.30.2',
     category: 'storage',
     keywords: ['komga', 'comics', 'manga', 'media-server', 'opds', 'self-hosted'],
