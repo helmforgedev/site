@@ -688,7 +688,7 @@ export const charts: Chart[] = [
       'Homarr - modern application dashboard with SQLite or PostgreSQL, Kubernetes integration, and S3 backup.',
     maturity: 'stable',
     backup: true,
-    version: '2.1.2',
+    version: '2.1.4',
     appVersion: '2.16.0',
     category: 'skip-prediction',
     keywords: ['homarr', 'dashboard', 'self-hosted', 'homepage', 'kubernetes'],
