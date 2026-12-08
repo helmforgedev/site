@@ -231,7 +231,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.0.13',
-    appVersion: '0.4.38',
+    appVersion: '0.4.39',
     category: 'security',
     keywords: ['certificates', 'acme', 'tls', 'ssl', 'automation', 'self-hosted', 'kubernetes'],
     hasValuesSchema: true,
