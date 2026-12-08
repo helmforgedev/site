@@ -189,7 +189,7 @@ export const charts: Chart[] = [
     description: 'Production-ready Helm chart for the Bulwark JMAP webmail client',
     maturity: 'stable',
     backup: false,
-    version: '1.3.3',
+    version: '1.3.4',
     appVersion: '1.22.2',
     category: 'networking',
     keywords: ['bulwark', 'webmail', 'jmap', 'stalwart', 'kubernetes'],
