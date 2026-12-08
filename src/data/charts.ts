@@ -1521,7 +1521,7 @@ export const charts: Chart[] = [
     description: 'Dreeve self-hosted fitness dashboard with SQLite, file imports, and optional Strava OAuth',
     maturity: 'stable',
     backup: false,
-    version: '1.2.2',
+    version: '1.2.3',
     appVersion: '5.9.4',
     category: 'skip-prediction',
     keywords: ['strava', 'fitness', 'statistics', 'dashboard', 'cycling', 'running', 'self-hosted'],
