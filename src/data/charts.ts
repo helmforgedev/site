@@ -1891,7 +1891,7 @@ export const charts: Chart[] = [
     description: 'Production-ready Stalwart mail and collaboration server',
     maturity: 'beta',
     backup: false,
-    version: '1.1.4',
+    version: '1.1.5',
     appVersion: '1.2.4',
     category: 'networking',
     keywords: ['stalwart', 'mail', 'smtp', 'imap', 'jmap'],
