@@ -1389,7 +1389,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.0.9',
-    appVersion: '1.20.2',
+    appVersion: '1.20.3',
     category: 'database',
     keywords: ['qdrant', 'kubernetes', 'helm'],
     hasValuesSchema: true,
