@@ -477,6 +477,43 @@ test.describe('Playground', () => {
     await expect(code).not.toContainText('replication.replica');
   });
 
+  test('redis cluster requires TLS or NetworkPolicy', async ({ page }) => {
+    await page.goto('/playground');
+    await page.locator('.playground-chart-btn[data-slug="redis"]').click();
+    const architecture = page.locator('select[data-field-key="architecture"]');
+    const code = page.locator('#playground-code');
+    const copy = page.locator('#playground-copy');
+
+    await architecture.selectOption('cluster');
+    await expect(code).toContainText('Redis Cluster requires TLS or a NetworkPolicy');
+    await expect(copy).toBeDisabled();
+
+    await page.locator('[data-section-toggle="Network"]').click();
+    const networkPolicy = page.locator('button[data-field-key="networkPolicy.enabled"]');
+    await networkPolicy.click();
+    await expect(code).toContainText('architecture=cluster');
+    await expect(code).toContainText('networkPolicy.enabled=true');
+    await expect(copy).toBeEnabled();
+    await networkPolicy.click();
+
+    await page.locator('[data-section-toggle="Memory and Security"]').click();
+    const tls = page.locator('button[data-field-key="tls.enabled"]');
+    await tls.click();
+    await expect(code).toContainText('set the existing Redis TLS Secret');
+    await expect(copy).toBeDisabled();
+    await page.locator('input[data-field-key="tls.existingSecret"]').fill('redis-tls');
+    await expect(code).toContainText('architecture=cluster');
+    await expect(code).toContainText('tls.enabled=true');
+    await expect(code).toContainText('tls.existingSecret=redis-tls');
+    await expect(copy).toBeEnabled();
+
+    await tls.click();
+    for (const topology of ['standalone', 'replication', 'sentinel']) {
+      await architecture.selectOption(topology);
+      await expect(copy).toBeEnabled();
+    }
+  });
+
   test('redis exposes topology-specific PVC retention policies', async ({ page }) => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="redis"]').click();
