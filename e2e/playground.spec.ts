@@ -553,6 +553,25 @@ test.describe('Playground', () => {
     await expect(code).toContainText('backup.enabled=true');
   });
 
+  test('clickhouse emits only explicit valid listener overrides', async ({ page }) => {
+    await page.goto('/playground');
+    await page.locator('.playground-chart-btn[data-slug="clickhouse"]').click();
+    await page.locator('[data-section-toggle="Listener ports"]').click();
+
+    const listener = page.locator('input[data-field-key="containerPorts.http"]');
+    const code = page.locator('#playground-code');
+    await expect(listener).toHaveValue('');
+    await expect(code).not.toContainText('containerPorts.http');
+
+    await listener.fill('65536');
+    await expect(code).not.toContainText('containerPorts.http');
+    await listener.fill('18123');
+    await expect(code).toContainText('containerPorts.http=18123');
+    await expect(code).not.toContainText('service.ports.http=18123');
+    await listener.clear();
+    await expect(code).not.toContainText('containerPorts.http');
+  });
+
   test('bulwark-mail emits independent listener and Service ports', async ({ page }) => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="bulwark-mail"]').click();

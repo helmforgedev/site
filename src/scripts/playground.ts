@@ -136,6 +136,7 @@ function hasVisibilityDependents(key: string): boolean {
 
 function isValidNumberValue(field: FieldConfig, value: string): boolean {
   if (field.type !== 'number') return true;
+  if (value === '') return field.default === '';
   if (!/^-?\d+$/.test(value)) return false;
 
   const number = Number(value);
@@ -737,7 +738,7 @@ function buildFieldControl(field: FieldConfig): HTMLElement {
       'w-20 rounded-lg border border-border bg-bg-surface/80 px-3 py-1.5 text-sm text-text-base text-center focus:outline-none focus:ring-2 focus:ring-primary-light';
     input.addEventListener('input', () => {
       const candidateValues = { ...currentValues, [field.key]: input.value };
-      const valid = isValidFieldValue(field, input.value, candidateValues);
+      const valid = !input.validity.badInput && isValidFieldValue(field, input.value, candidateValues);
       const reserved = field.excludedValues?.includes(Number(input.value)) === true;
       input.setCustomValidity(
         valid
