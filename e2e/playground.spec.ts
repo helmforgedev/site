@@ -406,7 +406,7 @@ test.describe('Playground', () => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="ntfy"]').click();
 
-    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('v2.38.1');
+    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('v2.38.3');
     await page.getByRole('button', { name: 'Rate-limited proxy backend', exact: true }).click();
     await expect(page.locator('#playground-code')).toContainText('ntfy.visitorRequests.burst=20');
     await expect(page.locator('#playground-code')).toContainText('ntfy.proxyTrustedHosts=192.0.2.10/32');
