@@ -296,7 +296,7 @@ export const charts: Chart[] = [
       "Cloudflare Tunnel client for secure, outbound-only connections between Kubernetes services and Cloudflare's network",
     maturity: 'stable',
     backup: false,
-    version: '1.5.22',
+    version: '1.5.23',
     appVersion: '2026.12.0',
     category: 'networking',
     keywords: ['cloudflare', 'tunnel', 'cloudflared', 'zero-trust', 'ingress', 'networking'],
