@@ -464,7 +464,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: true,
     version: '2.1.1',
-    appVersion: '9.5.5',
+    appVersion: '9.5.7',
     category: 'database',
     keywords: [
       'elasticsearch',
