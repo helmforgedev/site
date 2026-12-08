@@ -421,7 +421,7 @@ export const charts: Chart[] = [
     description: 'A Helm chart for deploying Dolibarr ERP/CRM on Kubernetes with MySQL support',
     maturity: 'stable',
     backup: true,
-    version: '1.2.26',
+    version: '1.2.27',
     appVersion: '24.0.4',
     category: 'integration-delivery',
     keywords: ['dolibarr', 'erp', 'crm', 'php', 'mysql', 'mariadb'],
