@@ -2728,6 +2728,21 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Runtime and database',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'PostgreSQL image tag',
+          key: 'postgresql.image.tag',
+          type: 'text',
+          default: '18.7-trixie',
+          description: 'Retain PostgreSQL 18 data compatibility; migrate existing data before selecting 19',
+          visibleWhen: { 'postgresql.enabled': 'true' },
+        },
+        {
           label: 'Database type',
           key: 'database.type',
           type: 'select',
@@ -5367,10 +5382,25 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Identity and onboarding',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'PostgreSQL image tag',
+          key: 'postgresql.image.tag',
+          type: 'text',
+          default: '18.7-trixie',
+          description: 'Retain PostgreSQL 18 data compatibility; migrate existing data before selecting 19',
+          visibleWhen: { 'postgresql.enabled': 'true' },
+        },
+        {
           label: 'Image tag',
           key: 'image.tag',
           type: 'text',
-          default: 'v2.16.0',
+          default: 'v2.14.0',
           description: 'Pinned official Pocket ID release',
         },
         {
@@ -5504,6 +5534,21 @@ export const chartConfigs: Record<string, ChartConfig> = {
     {
       name: 'Private tracking',
       fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'PostgreSQL image tag',
+          key: 'postgresql.image.tag',
+          type: 'text',
+          default: '18.7-trixie',
+          description: 'Retain PostgreSQL 18 data compatibility; migrate existing data before selecting 19',
+          visibleWhen: { 'postgresql.enabled': 'true' },
+        },
         {
           label: 'Image tag',
           key: 'image.tag',
@@ -15482,6 +15527,21 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Application',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'PostgreSQL image tag',
+          key: 'postgresql.image.tag',
+          type: 'text',
+          default: '18.7-trixie',
+          description: 'Retain PostgreSQL 18 data compatibility; migrate existing data before selecting 19',
+          visibleWhen: { 'postgresql.enabled': 'true' },
+        },
+        {
           label: 'Base URL',
           key: 'alfio.baseUrl',
           type: 'text',
@@ -21681,6 +21741,21 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'General',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'PostgreSQL image tag',
+          key: 'postgresql.image.tag',
+          type: 'text',
+          default: '18.7-trixie',
+          description: 'Retain PostgreSQL 18 data compatibility; migrate existing data before selecting 19',
+          visibleWhen: { 'postgresql.enabled': 'true' },
+        },
+        {
           label: 'Database Mode',
           key: 'database.mode',
           type: 'select',
@@ -21891,6 +21966,28 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'text',
           default: '',
           description: 'Target bucket name',
+        },
+        {
+          label: 'Use workload identity',
+          key: 'backup.s3.credentialsFromPodIdentity',
+          type: 'toggle',
+          default: 'false',
+          description: 'Use ambient credentials from the dedicated backup identity',
+        },
+        {
+          label: 'AWS region',
+          key: 'backup.s3.region',
+          type: 'text',
+          default: 'us-east-1',
+          visibleWhen: { 'backup.s3.credentialsFromPodIdentity': 'true' },
+          description: 'S3 signing region',
+        },
+        {
+          label: 'Backup ServiceAccount',
+          key: 'backup.serviceAccount.name',
+          type: 'text',
+          default: '',
+          description: 'Dedicated backup ServiceAccount name override',
         },
         {
           label: 'S3 Secret',
