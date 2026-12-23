@@ -6904,7 +6904,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: 'v0.4.39',
+          default: 'v0.4.40',
           emitDefault: true,
           description: 'Pinned Certimate image tag',
         },
@@ -9196,7 +9196,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '3000.24.0',
+          default: '3000.24.1',
           description: 'Pinned OliveTin image tag',
         },
         {
@@ -12166,7 +12166,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '8.12.1',
+          default: '8.12.2',
           description: 'Pinned Redis image tag',
         },
         {
@@ -17982,7 +17982,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '1.30.2',
+          default: '1.30.3',
           description: 'Komga image tag',
         },
         {
@@ -19976,7 +19976,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '0.36.2',
+          default: '0.36.5',
           description: 'Pinned NoteDiscovery image tag',
         },
         {
@@ -22434,7 +22434,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image tag',
           key: 'image.tag',
           type: 'text',
-          default: 'v5.9.4',
+          default: 'v5.9.7',
           description: 'Pinned Dreeve server image tag',
         },
         {
@@ -23119,7 +23119,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '3.11.6',
+          default: '3.11.7',
           description: 'Pinned official Matterbridge image tag',
         },
         {
