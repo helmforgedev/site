@@ -403,6 +403,22 @@ test.describe('Playground', () => {
     await expect(page.locator('#playground-code')).toContainText('fsGroup: null');
   });
 
+  test('listmonk keeps PostgreSQL 18 and supports dedicated backup identity', async ({ page }) => {
+    await page.goto('/playground');
+    await page.locator('.playground-chart-btn[data-slug="listmonk"]').click();
+    const postgres = page.locator('input[data-field-key="postgresql.image.tag"]');
+    await expect(postgres).toHaveValue('18.7-trixie');
+    await page.locator('[data-section-toggle="Backup"]').click();
+    await page.locator('input[data-field-key="backup.s3.bucket"]').fill('listmonk-backups');
+    await page.locator('button[data-field-key="backup.s3.credentialsFromPodIdentity"]').click();
+    await expect(page.locator('input[data-field-key="backup.s3.existingSecret"]')).toHaveCount(0);
+    await page.locator('input[data-field-key="backup.s3.region"]').fill('us-east-2');
+    await page.locator('input[data-field-key="backup.serviceAccount.name"]').fill('listmonk-backup');
+    const code = page.locator('#playground-code');
+    await expect(code).toContainText('backup.s3.credentialsFromPodIdentity=true');
+    await expect(code).toContainText('backup.s3.region=us-east-2');
+    await expect(code).toContainText('backup.serviceAccount.name=listmonk-backup');
+  });
   test('listmonk emits its selected Deployment strategy', async ({ page }) => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="listmonk"]').click();
