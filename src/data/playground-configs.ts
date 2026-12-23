@@ -3321,6 +3321,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Optional integrations',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
           label: 'Imaginary previews',
           key: 'imaginary.enabled',
           type: 'toggle',
