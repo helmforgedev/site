@@ -13464,7 +13464,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'text',
           default: '',
           visibleWhen: { 'ntfy.database.mode': 'postgresql', 'postgresql.enabled': 'false' },
-          description: 'External PostgreSQL hostname required during startup',
+          description: 'Required for external PostgreSQL with either legacy or external URL Secrets',
         },
         {
           label: 'Bundled PostgreSQL credentials Secret',

@@ -1149,7 +1149,7 @@ export const charts: Chart[] = [
     description: 'ntfy self-hosted push notification service with HTTP-based pub-sub',
     maturity: 'stable',
     backup: true,
-    version: '2.0.2',
+    version: '2.0.3',
     appVersion: 'v2.38.3',
     category: 'integration-delivery',
     keywords: ['notifications', 'push-notifications', 'pub-sub', 'ntfy', 'self-hosted', 'alerting'],
