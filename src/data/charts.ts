@@ -1759,7 +1759,7 @@ export const charts: Chart[] = [
     maturity: 'beta',
     backup: false,
     version: '1.1.9',
-    appVersion: '3.103.0',
+    appVersion: '3.105.0',
     category: 'skip-prediction',
     keywords: ['ghostfolio', 'wealth-management', 'portfolio', 'finance', 'kubernetes'],
     hasValuesSchema: true,
