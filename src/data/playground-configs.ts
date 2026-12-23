@@ -2836,6 +2836,16 @@ export const chartConfigs: Record<string, ChartConfig> = {
           visibleWhen: { 'postgresql.enabled': 'true' },
         },
         {
+          label: 'Bundled PostgreSQL listener',
+          key: 'postgresql.service.port',
+          type: 'number',
+          default: '5432',
+          min: 1,
+          max: 65535,
+          description: 'Port used by the bundled database, application connection, and network policy',
+          visibleWhen: { 'postgresql.enabled': 'true' },
+        },
+        {
           label: 'Database type',
           key: 'database.type',
           type: 'select',

@@ -403,6 +403,17 @@ test.describe('Playground', () => {
     await expect(page.locator('#playground-code')).toContainText('fsGroup: null');
   });
 
+  test('atuin exposes a custom listener only for bundled PostgreSQL', async ({ page }) => {
+    await page.goto('/playground');
+    await page.locator('.playground-chart-btn[data-slug="atuin"]').click();
+    const port = page.locator('input[data-field-key="postgresql.service.port"]');
+    await expect(port).toHaveCount(0);
+    await page.locator('button[data-field-key="postgresql.enabled"]').click();
+    await expect(port).toHaveValue('5432');
+    await port.fill('5433');
+    await expect(page.locator('#playground-code')).toContainText('postgresql.service.port=5433');
+  });
+
   test('alfio emits a resource annotation with its dotted key intact', async ({ page }) => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="alfio"]').click();
