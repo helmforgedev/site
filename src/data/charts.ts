@@ -1389,7 +1389,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.9.0',
-    appVersion: '4.4.1',
+    appVersion: '4.4.2',
     category: 'streaming-messaging',
     keywords: ['rabbitmq', 'amqp', 'messaging', 'queue', 'cluster'],
     hasValuesSchema: true,
