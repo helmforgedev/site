@@ -372,7 +372,7 @@ export const charts: Chart[] = [
       'Discount Bandit price tracking for Kubernetes with MySQL, Gateway API, External Secrets, and SQLite dev mode',
     maturity: 'stable',
     backup: false,
-    version: '2.1.2',
+    version: '2.1.3',
     appVersion: '4.0.5',
     category: 'skip-prediction',
     keywords: [
