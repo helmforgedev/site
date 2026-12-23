@@ -915,8 +915,8 @@ export const charts: Chart[] = [
     description: 'Self-hosted personal medical records manager with PostgreSQL persistence',
     maturity: 'stable',
     backup: false,
-    version: '2.1.5',
-    appVersion: '0.75.0',
+    version: '2.1.6',
+    appVersion: '0.76.1',
     category: 'skip-prediction',
     keywords: [
       'medical-records',
