@@ -1577,7 +1577,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.0.15',
-    appVersion: '2.71.0',
+    appVersion: '2.72.0',
     category: 'skip-prediction',
     keywords: ['twenty', 'crm'],
     hasValuesSchema: true,
