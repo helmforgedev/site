@@ -14026,7 +14026,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '7.1.5-apache',
+          default: '7.2.0-apache',
           description: 'Pinned WordPress image tag',
         },
         {

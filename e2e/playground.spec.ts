@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { charts } from '../src/data/charts';
 
 test.describe('Playground', () => {
   test('documenso keeps generated values inside the chart contract', async ({ page }) => {
@@ -1083,7 +1084,9 @@ test.describe('Playground', () => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="wordpress"]').click();
 
-    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('7.1.5-apache');
+    const wordpress = charts.find((chart) => chart.slug === 'wordpress');
+    expect(wordpress?.appVersion).toBeTruthy();
+    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue(`${wordpress?.appVersion}-apache`);
     await page.locator('input[data-field-key="containerPorts.http"]').fill('8080');
     await page.locator('[data-section-toggle="Production Controls"]').click();
     await page.locator('button[data-field-key="networkPolicy.enabled"]').click();
