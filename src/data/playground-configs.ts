@@ -5069,7 +5069,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image tag',
           key: 'image.tag',
           type: 'text',
-          default: '1.24.0',
+          default: '1.25.0',
           description: 'Pinned official Dawarich release',
         },
         {

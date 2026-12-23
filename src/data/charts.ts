@@ -345,7 +345,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.1.4',
-    appVersion: '1.24.0',
+    appVersion: '1.25.0',
     category: 'skip-prediction',
     keywords: ['dawarich', 'location', 'gps', 'postgis'],
     hasValuesSchema: true,
