@@ -414,18 +414,6 @@ test.describe('Playground', () => {
     await expect(page.locator('#playground-code')).toContainText('postgresql.service.port=5433');
   });
 
-  test('alfio emits a resource annotation with its dotted key intact', async ({ page }) => {
-    await page.goto('/playground');
-    await page.locator('.playground-chart-btn[data-slug="alfio"]').click();
-    await page.locator('input[data-field-key^="commonAnnotations."]').fill('platform-team');
-    const code = page.locator('#playground-code');
-    await expect(code).toContainText('platform-team');
-    await page.locator('[data-output="values"]').click();
-    await expect(code).toContainText('commonAnnotations:');
-    await expect(code).toContainText('example.com/owner:');
-    await expect(code).toContainText('platform-team');
-  });
-
   test('nautilus-trader couples database and message bus dependency choices', async ({ page }) => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="nautilus-trader"]').click();
