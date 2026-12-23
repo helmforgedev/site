@@ -933,6 +933,26 @@ export const chartConfigs: Record<string, ChartConfig> = {
   ],
   'paperless-ngx': [
     {
+      name: 'Network compatibility',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Enable legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation applied to chart-owned resources',
+        },
+      ],
+    },
+    {
       name: 'Application',
       fields: [
         {
@@ -1287,6 +1307,26 @@ export const chartConfigs: Record<string, ChartConfig> = {
     },
   ],
   openreplay: [
+    {
+      name: 'Network compatibility',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Enable legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation applied to chart-owned resources',
+        },
+      ],
+    },
     {
       name: 'Public endpoint',
       fields: [
@@ -1981,6 +2021,26 @@ export const chartConfigs: Record<string, ChartConfig> = {
     },
   ],
   opensign: [
+    {
+      name: 'Network compatibility',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Enable legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation applied to chart-owned resources',
+        },
+      ],
+    },
     {
       name: 'Application',
       fields: [
@@ -3884,6 +3944,57 @@ export const chartConfigs: Record<string, ChartConfig> = {
       ],
     },
     {
+      name: 'Runtime identity',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Gateway and backup UID',
+          key: 'podSecurityContext.runAsUser',
+          type: 'text',
+          default: '10000',
+          pattern: '^(?:[1-9][0-9]*|null)$',
+          validationMessage: 'Enter a non-root UID or null to defer to the platform',
+          description: 'Use null for OpenShift SCC UID assignment',
+        },
+        {
+          label: 'Gateway and backup GID',
+          key: 'podSecurityContext.runAsGroup',
+          type: 'text',
+          default: '10000',
+          pattern: '^(?:0|[1-9][0-9]*|null)$',
+          validationMessage: 'Enter a group ID or null',
+          description: 'Use null to defer to the platform',
+        },
+        {
+          label: 'Persistent volume group',
+          key: 'podSecurityContext.fsGroup',
+          type: 'text',
+          default: '10000',
+          pattern: '^(?:0|[1-9][0-9]*|null)$',
+          validationMessage: 'Enter a group ID or null',
+          description: 'Use null for OpenShift SCC group assignment; preserve access to existing state',
+        },
+        {
+          label: 'Metrics collector UID',
+          key: 'metrics.collector.securityContext.runAsUser',
+          type: 'text',
+          default: '10001',
+          pattern: '^(?:[1-9][0-9]*|null)$',
+          validationMessage: 'Enter a non-root UID or null',
+          description: 'A distinct UID isolates gateway credentials; null inherits the Pod identity',
+        },
+        {
+          label: 'Metrics collector GID',
+          key: 'metrics.collector.securityContext.runAsGroup',
+          type: 'text',
+          default: '10001',
+          pattern: '^(?:0|[1-9][0-9]*|null)$',
+          validationMessage: 'Enter a group ID or null',
+          description: 'Use null to inherit the Pod group identity',
+        },
+      ],
+    },
+    {
       name: 'Administrative dashboard',
       collapsible: true,
       gateField: 'dashboard.enabled',
@@ -5062,6 +5173,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'text',
           default: '20Gi',
           description: 'Local configuration, native signing key, blobs and avatars',
+        },
+        {
+          label: 'Kubernetes Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject Service environment variables into chart Pods',
         },
       ],
     },
@@ -6547,6 +6665,26 @@ export const chartConfigs: Record<string, ChartConfig> = {
     },
   ],
   pimcore: [
+    {
+      name: 'Network compatibility',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Enable legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation applied to chart-owned resources',
+        },
+      ],
+    },
     {
       name: 'Application',
       fields: [
@@ -8772,6 +8910,26 @@ export const chartConfigs: Record<string, ChartConfig> = {
     },
   ],
   kibana: [
+    {
+      name: 'Network compatibility',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Enable legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation applied to chart-owned resources',
+        },
+      ],
+    },
     {
       name: 'Application listener',
       fields: [
@@ -12331,6 +12489,15 @@ export const chartConfigs: Record<string, ChartConfig> = {
           default: '8Gi',
           description: 'PVC storage size',
         },
+        {
+          label: 'Persistent volume group',
+          key: 'podSecurityContext.fsGroup',
+          type: 'text',
+          default: '999',
+          pattern: '^(?:0|[1-9][0-9]*|null)$',
+          validationMessage: 'Enter a group ID or null',
+          description: 'Use null to defer volume-group assignment to an OpenShift security context constraint',
+        },
       ],
     },
     {
@@ -13271,6 +13438,43 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'General',
       fields: [
         {
+          label: 'Database mode',
+          key: 'ntfy.database.mode',
+          type: 'select',
+          default: 'sqlite',
+          options: ['sqlite', 'postgresql'],
+          valueActivationValues: { sqlite: { 'postgresql.enabled': 'false', 'ntfy.database.external.host': '' } },
+          activationExpandSections: { postgresql: ['External PostgreSQL'] },
+          activationResetSections: { sqlite: ['External PostgreSQL', 'PostgreSQL'] },
+          description: 'Use SQLite or a PostgreSQL database',
+        },
+        {
+          label: 'Bundled PostgreSQL',
+          key: 'postgresql.enabled',
+          type: 'toggle',
+          default: 'false',
+          toggleActivationValues: { true: { 'ntfy.database.mode': 'postgresql', 'ntfy.database.external.host': '' } },
+          activationExpandSections: { false: ['External PostgreSQL'] },
+          activationResetSections: { true: ['External PostgreSQL', 'PostgreSQL'] },
+          description: 'Deploy the bundled PostgreSQL subchart instead of an external database',
+        },
+        {
+          label: 'External database host',
+          key: 'ntfy.database.external.host',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'ntfy.database.mode': 'postgresql', 'postgresql.enabled': 'false' },
+          description: 'External PostgreSQL hostname required during startup',
+        },
+        {
+          label: 'Bundled PostgreSQL credentials Secret',
+          key: 'postgresql.auth.existingSecret',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'postgresql.enabled': 'true' },
+          description: 'Existing Secret with the bundled PostgreSQL credentials',
+        },
+        {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
@@ -13404,16 +13608,43 @@ export const chartConfigs: Record<string, ChartConfig> = {
       ],
     },
     {
+      name: 'External PostgreSQL',
+      collapsible: true,
+      resetSectionsOnExpand: ['PostgreSQL'],
+      activationValues: {
+        'ntfy.database.mode': 'postgresql',
+        'postgresql.enabled': 'false',
+      },
+      fields: [
+        {
+          label: 'Database Secret',
+          key: 'ntfy.database.external.existingSecret',
+          type: 'text',
+          default: '',
+          description: 'Existing Secret containing the full PostgreSQL connection URL',
+        },
+        {
+          label: 'Database URL Secret key',
+          key: 'ntfy.database.external.existingSecretUrlKey',
+          type: 'text',
+          default: 'database-url',
+          description: 'Secret key exposed as NTFY_DATABASE_URL',
+        },
+      ],
+    },
+    {
       name: 'PostgreSQL',
       collapsible: true,
       gateField: 'ntfy.database.enabled',
+      resetSectionsOnExpand: ['External PostgreSQL'],
+      activationValues: { 'ntfy.database.mode': 'postgresql', 'postgresql.enabled': 'false' },
       fields: [
         {
           label: 'Database Secret',
           key: 'ntfy.database.existingSecret',
           type: 'text',
           default: 'ntfy-database',
-          description: 'Secret containing the PostgreSQL connection URL',
+          description: 'Legacy full connection URL Secret; takes precedence over the external Secret',
         },
         {
           label: 'Database Secret Key',
@@ -13658,6 +13889,26 @@ export const chartConfigs: Record<string, ChartConfig> = {
     },
   ],
   wordpress: [
+    {
+      name: 'Network compatibility',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Enable legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation applied to chart-owned resources',
+        },
+      ],
+    },
     {
       name: 'General',
       fields: [
@@ -21037,6 +21288,26 @@ export const chartConfigs: Record<string, ChartConfig> = {
   ],
   countly: [
     {
+      name: 'Network compatibility',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Enable legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation applied to chart-owned resources',
+        },
+      ],
+    },
+    {
       name: 'General',
       fields: [
         {
@@ -21166,6 +21437,59 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'text',
           default: '',
           description: 'Bucket name',
+        },
+        {
+          label: 'Use workload identity',
+          key: 'backup.s3.credentialsFromPodIdentity',
+          type: 'toggle',
+          default: 'false',
+          description: 'Use EKS Pod Identity or IRSA instead of static credentials',
+        },
+        {
+          label: 'AWS region',
+          key: 'backup.s3.region',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'backup.s3.credentialsFromPodIdentity': 'true' },
+          requiredWhen: { 'backup.enabled': 'true', 'backup.s3.credentialsFromPodIdentity': 'true' },
+          description: 'Required AWS region for workload identity',
+        },
+        {
+          label: 'Existing S3 credentials Secret',
+          key: 'backup.s3.existingSecret',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'backup.s3.credentialsFromPodIdentity': 'false' },
+          description: 'Secret with access-key and secret-key',
+        },
+        {
+          label: 'Create backup ServiceAccount',
+          key: 'backup.serviceAccount.create',
+          type: 'toggle',
+          default: 'true',
+          visibleWhen: { 'backup.s3.credentialsFromPodIdentity': 'true' },
+          description: 'Create a dedicated identity for the backup',
+        },
+        {
+          label: 'Backup ServiceAccount name',
+          key: 'backup.serviceAccount.name',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'backup.s3.credentialsFromPodIdentity': 'true' },
+          requiredWhen: {
+            'backup.enabled': 'true',
+            'backup.s3.credentialsFromPodIdentity': 'true',
+            'backup.serviceAccount.create': 'false',
+          },
+          description: 'Existing or custom backup ServiceAccount name',
+        },
+        {
+          label: 'Backup IAM role annotation',
+          key: 'backup.serviceAccount.annotations.eks\\.amazonaws\\.com/role-arn',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'backup.s3.credentialsFromPodIdentity': 'true', 'backup.serviceAccount.create': 'true' },
+          description: 'Optional IRSA role ARN for the backup ServiceAccount',
         },
       ],
     },
@@ -21392,6 +21716,14 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'text',
           default: 'admin',
           description: 'Superadmin created on a fresh database',
+        },
+        {
+          label: 'Deployment strategy',
+          key: 'strategy.type',
+          type: 'select',
+          default: '',
+          options: ['', 'Recreate', 'RollingUpdate'],
+          description: 'Empty uses Kubernetes defaults; Recreate avoids concurrent Pods on ReadWriteOnce storage',
         },
       ],
     },

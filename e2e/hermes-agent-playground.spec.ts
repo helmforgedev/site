@@ -14,6 +14,20 @@ test('Hermes keeps privileged optional features disabled initially', async ({ pa
   await expect(output).not.toContainText('metrics.enabled=true');
 });
 
+test('Hermes accepts custom or platform-assigned runtime identities', async ({ page }) => {
+  await page.locator('[data-section-toggle="Runtime identity"]').click();
+  await page.locator('input[data-field-key="podSecurityContext.runAsUser"]').fill('null');
+  await page.locator('input[data-field-key="podSecurityContext.fsGroup"]').fill('null');
+  await page.locator('input[data-field-key="metrics.collector.securityContext.runAsUser"]').fill('20001');
+  const code = page.locator('#playground-code');
+  await expect(code).toContainText('podSecurityContext.runAsUser=null');
+  await expect(code).toContainText('metrics.collector.securityContext.runAsUser=20001');
+  await page.locator('[data-output="values"]').click();
+  await expect(code).toContainText('runAsUser: null');
+  await expect(code).toContainText('fsGroup: null');
+  await expect(code).toContainText('runAsUser: 20001');
+});
+
 test('dashboard activation selects editable configuration and separate identity', async ({ page }) => {
   await page.locator('[data-section-toggle="Administrative dashboard"]').click();
   await page.locator('input[data-field-key="dashboard.existingSecret"]').fill('hermes-admin');

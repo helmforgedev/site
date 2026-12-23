@@ -360,6 +360,121 @@ test.describe('Playground', () => {
     await expect(page.locator('select[data-field-key="notediscovery.defaultTheme"]')).toHaveValue('light');
   });
 
+  test('shared Playground toggles accept canonical booleans only', async ({ page }) => {
+    await page.goto(
+      '/playground?chart=countly&enableServiceLinks=TRUE&backup.enabled=true&backup.s3.credentialsFromPodIdentity=TRUE',
+    );
+    const code = page.locator('#playground-code');
+    await expect(page.locator('button[data-field-key="enableServiceLinks"]')).toHaveClass(/bg-border/);
+    await expect(code).not.toContainText('enableServiceLinks=TRUE');
+    await expect(code).not.toContainText('credentialsFromPodIdentity=TRUE');
+  });
+
+  test('countly workload identity requires its region and external ServiceAccount name', async ({ page }) => {
+    await page.goto(
+      '/playground?chart=countly&backup.enabled=true&backup.s3.credentialsFromPodIdentity=true&backup.serviceAccount.create=false',
+    );
+    const code = page.locator('#playground-code');
+    await expect(code).toContainText('backup.s3.region');
+    await expect(code).toContainText('backup.serviceAccount.name');
+    await page.locator('input[data-field-key="backup.s3.region"]').fill('us-east-1');
+    await expect(code).toContainText('Configuration blocked');
+    await page.locator('input[data-field-key="backup.serviceAccount.name"]').fill('123');
+    await expect(code).toContainText('--set-string backup.serviceAccount.name=123');
+    await page.locator('[data-output="values"]').click();
+    await expect(code).toContainText('name: "123"');
+  });
+
+  test('countly credential Secret names remain strings in Helm and YAML', async ({ page }) => {
+    await page.goto('/playground?chart=countly&backup.enabled=true&backup.s3.existingSecret=true');
+    const code = page.locator('#playground-code');
+    await expect(code).toContainText('--set-string backup.s3.existingSecret=true');
+    await page.locator('[data-output="values"]').click();
+    await expect(code).toContainText('existingSecret: "true"');
+  });
+
+  test('mongodb accepts a platform-assigned fsGroup', async ({ page }) => {
+    await page.goto('/playground');
+    await page.locator('.playground-chart-btn[data-slug="mongodb"]').click();
+    const field = page.locator('input[data-field-key="podSecurityContext.fsGroup"]');
+    await field.fill('null');
+    await expect(page.locator('#playground-code')).toContainText('podSecurityContext.fsGroup=null');
+    await page.locator('[data-output="values"]').click();
+    await expect(page.locator('#playground-code')).toContainText('fsGroup: null');
+  });
+
+  test('listmonk emits its selected Deployment strategy', async ({ page }) => {
+    await page.goto('/playground');
+    await page.locator('.playground-chart-btn[data-slug="listmonk"]').click();
+    await page.locator('select[data-field-key="strategy.type"]').selectOption('Recreate');
+    await expect(page.locator('#playground-code')).toContainText('strategy.type=Recreate');
+  });
+
+  test('ntfy uses its external PostgreSQL URL Secret', async ({ page }) => {
+    await page.goto('/playground');
+    await page.locator('.playground-chart-btn[data-slug="ntfy"]').click();
+    await page.locator('[data-section-toggle="External PostgreSQL"]').click();
+    await page.locator('input[data-field-key="ntfy.database.external.host"]').fill('postgres.example.com');
+    await page.locator('input[data-field-key="ntfy.database.external.existingSecret"]').fill('ntfy-db');
+    await page.locator('input[data-field-key="ntfy.database.external.existingSecretUrlKey"]').fill('db-url');
+    const code = page.locator('#playground-code');
+    await expect(code).toContainText('ntfy.database.mode=postgresql');
+    await expect(code).toContainText('ntfy.database.external.host=postgres.example.com');
+    await expect(code).toContainText('ntfy.database.external.existingSecret=ntfy-db');
+    await expect(code).toContainText('ntfy.database.external.existingSecretUrlKey=db-url');
+  });
+
+  test('runtime IDs reject leading zeros and accept zero or null', async ({ page }) => {
+    await page.goto('/playground?chart=mongodb');
+    const field = page.locator('input[data-field-key="podSecurityContext.fsGroup"]');
+    const code = page.locator('#playground-code');
+    await field.fill('00123');
+    await expect(code).toContainText('Configuration blocked');
+    await field.fill('0');
+    await expect(code).toContainText('podSecurityContext.fsGroup=0');
+    await field.fill('null');
+    await expect(code).toContainText('podSecurityContext.fsGroup=null');
+  });
+
+  test('ntfy switches between mutually exclusive database configurations', async ({ page }) => {
+    await page.goto('/playground?chart=ntfy&ntfy.database.enabled=true&ntfy.database.existingSecret=legacy-db');
+    const code = page.locator('#playground-code');
+    await expect(code).toContainText('set the external PostgreSQL host');
+    await page.locator('input[data-field-key="ntfy.database.external.host"]').fill('postgres.example.com');
+    await expect(code).toContainText('ntfy.database.existingSecret=legacy-db');
+    await page.locator('[data-section-toggle="External PostgreSQL"]').click();
+    await expect(code).toContainText('set the external PostgreSQL URL Secret');
+    await page.locator('input[data-field-key="ntfy.database.external.existingSecret"]').fill('external-db');
+    await expect(code).toContainText('ntfy.database.external.existingSecret=external-db');
+    await expect(code).not.toContainText('ntfy.database.existingSecret=legacy-db');
+    await page.locator('[data-section-toggle="PostgreSQL"]').click();
+    await page.locator('select[data-field-key="ntfy.database.mode"]').selectOption('sqlite');
+    await expect(code).not.toContainText('ntfy.database.enabled=true');
+    await expect(code).not.toContainText('ntfy.database.external.existingSecret');
+    await page.locator('button[data-field-key="postgresql.enabled"]').click();
+    await expect(code).toContainText('set an existing Secret for bundled PostgreSQL');
+    await page.locator('input[data-field-key="postgresql.auth.existingSecret"]').fill('bundled-db');
+    await expect(code).toContainText('postgresql.enabled=true');
+    await expect(code).toContainText('postgresql.auth.existingSecret=bundled-db');
+    await expect(code).not.toContainText('ntfy.database.external.existingSecret');
+  });
+
+  test('shared PostgreSQL values remain literal text in all output formats', async ({ page }) => {
+    const payload = '<img data-hf-inert="yes">';
+    const params = new URLSearchParams({
+      chart: 'ntfy',
+      'ntfy.database.mode': 'postgresql',
+      'ntfy.database.external.host': payload,
+      'ntfy.database.external.existingSecret': 'ntfy-db',
+    });
+    await page.goto(`/playground?${params.toString()}`);
+    for (const mode of ['helm', 'values', 'argocd', 'flux']) {
+      await page.locator(`[data-output="${mode}"]`).click();
+      await expect(page.locator('#playground-code')).toContainText('data-hf-inert');
+      await expect(page.locator('[data-hf-inert="yes"]')).toHaveCount(0);
+    }
+  });
+
   test('mongodb arbiter output stays within supported topology combinations', async ({ page }) => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="mongodb"]').click();
