@@ -7842,7 +7842,8 @@ export const chartConfigs: Record<string, ChartConfig> = {
           key: 'enableServiceLinks',
           type: 'toggle',
           default: 'false',
-          description: 'Inject legacy Kubernetes Service environment variables',
+          description:
+            'Inject legacy Kubernetes Service environment variables. Defaults to false for older release values.',
         },
         {
           label: 'Server Name',
