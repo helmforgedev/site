@@ -7253,6 +7253,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Database',
       fields: [
         {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: '26.11.20',
+          description: 'Pinned official application image',
+        },
+        {
           label: 'Database',
           key: 'clickhouse.database',
           type: 'text',
