@@ -15159,10 +15159,17 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'General',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '1.37.1',
+          default: '1.38.0',
           description: 'Pinned Vaultwarden image tag',
         },
         {
