@@ -408,7 +408,7 @@ export const charts: Chart[] = [
     description: 'Production-ready DocuSeal electronic signatures with PostgreSQL, Redis, and durable attachments',
     maturity: 'stable',
     backup: false,
-    version: '1.1.6',
+    version: '1.2.0',
     appVersion: '3.4.3',
     category: 'integration-delivery',
     keywords: ['docuseal', 'electronic-signature', 'documents', 'pdf', 'self-hosted'],
