@@ -2464,6 +2464,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
           description: 'Inject legacy Kubernetes Service environment variables',
         },
         {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation on chart-owned resource metadata. Use podAnnotations for Pods.',
+        },
+        {
           label: 'PostgreSQL image tag',
           key: 'postgresql.image.tag',
           type: 'text',
@@ -2812,6 +2819,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'toggle',
           default: 'false',
           description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation on chart-owned resource metadata. Use podAnnotations for Pods.',
         },
         {
           label: 'PostgreSQL image tag',
@@ -4838,6 +4852,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
           description: 'Inject legacy Kubernetes Service environment variables',
         },
         {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation on chart-owned resource metadata. Use podAnnotations for Pods.',
+        },
+        {
           label: 'PostgreSQL image tag',
           key: 'postgresql.image.tag',
           type: 'text',
@@ -5483,6 +5504,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
           description: 'Inject legacy Kubernetes Service environment variables',
         },
         {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation on chart-owned resource metadata. Use podAnnotations for Pods.',
+        },
+        {
           label: 'PostgreSQL image tag',
           key: 'postgresql.image.tag',
           type: 'text',
@@ -5634,6 +5662,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'toggle',
           default: 'false',
           description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation on chart-owned resource metadata. Use podAnnotations for Pods.',
         },
         {
           label: 'PostgreSQL image tag',
@@ -7616,6 +7651,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'toggle',
           default: 'false',
           description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation on chart-owned resource metadata. Use podAnnotations for Pods.',
         },
         {
           label: 'PostgreSQL image tag',
@@ -15440,6 +15482,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
           description: 'Inject legacy Kubernetes Service environment variables',
         },
         {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation on chart-owned resource metadata. Use podAnnotations for Pods.',
+        },
+        {
           label: 'PostgreSQL image tag',
           key: 'postgresql.image.tag',
           type: 'text',
@@ -15656,6 +15705,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'toggle',
           default: 'false',
           description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation on chart-owned resource metadata. Use podAnnotations for Pods.',
         },
         {
           label: 'PostgreSQL image tag',
@@ -16521,6 +16577,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'toggle',
           default: 'false',
           description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation on chart-owned resource metadata. Use podAnnotations for Pods.',
         },
         {
           label: 'MySQL image tag',
@@ -21885,6 +21948,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'toggle',
           default: 'false',
           description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation on chart-owned resource metadata. Use podAnnotations for Pods.',
         },
         {
           label: 'PostgreSQL image tag',
