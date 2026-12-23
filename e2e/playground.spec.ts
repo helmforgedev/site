@@ -253,7 +253,7 @@ test.describe('Playground', () => {
   test('matterbridge defaults stay aligned with the chart', async ({ page }) => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="matterbridge"]').click();
-    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('3.11.6');
+    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('3.11.7');
     await expect(page.locator('input[data-field-key="frontend.port"]')).toHaveValue('8283');
     await expect(page.locator('input[data-field-key="service.port"]')).toHaveValue('8283');
     await page.locator('input[data-field-key="frontend.port"]').fill('8383');
@@ -339,9 +339,9 @@ test.describe('Playground', () => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="certimate"]').click();
 
-    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('v0.4.39');
+    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('v0.4.40');
     await expect(page.locator('input[data-field-key="persistence.size"]')).toHaveValue('10Gi');
-    await expect(page.locator('#playground-code')).toContainText('image.tag=v0.4.39');
+    await expect(page.locator('#playground-code')).toContainText('image.tag=v0.4.40');
   });
 
   test('netbird defaults stay aligned with the chart', async ({ page }) => {
@@ -356,7 +356,7 @@ test.describe('Playground', () => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="notediscovery"]').click();
 
-    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('0.36.2');
+    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('0.36.5');
     await expect(page.locator('select[data-field-key="notediscovery.defaultTheme"]')).toHaveValue('light');
   });
 
@@ -522,7 +522,7 @@ test.describe('Playground', () => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="ntfy"]').click();
 
-    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('v2.38.3');
+    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('v2.38.4');
     await page.getByRole('button', { name: 'Rate-limited proxy backend', exact: true }).click();
     await expect(page.locator('#playground-code')).toContainText('ntfy.visitorRequests.burst=20');
     await expect(page.locator('#playground-code')).toContainText('ntfy.proxyTrustedHosts=192.0.2.10/32');
@@ -574,7 +574,7 @@ test.describe('Playground', () => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="redis"]').click();
 
-    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('8.12.1');
+    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('8.12.2');
     await expect(page.locator('select[data-field-key="architecture"]')).toHaveValue('standalone');
   });
 
@@ -670,8 +670,8 @@ test.describe('Playground', () => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="valkey"]').click();
 
-    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('9.2.1');
-    await expect(page.locator('input[data-field-key="tests.image.tag"]')).toHaveValue('9.2.1');
+    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('9.2.2');
+    await expect(page.locator('input[data-field-key="tests.image.tag"]')).toHaveValue('9.2.2');
     await expect(page.locator('select[data-field-key="architecture"]')).toHaveValue('standalone');
   });
 
