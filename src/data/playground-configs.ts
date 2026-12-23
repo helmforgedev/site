@@ -13485,7 +13485,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: 'v2.38.3',
+          default: 'v2.38.4',
           description: 'Pinned ntfy image tag',
         },
         {
@@ -18296,7 +18296,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '1.6.46',
+          default: '1.6.47',
           description: 'Pinned Memcached image tag',
         },
         {
