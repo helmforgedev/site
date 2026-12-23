@@ -96,7 +96,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: true,
     version: '2.1.6',
-    appVersion: '2.7.5',
+    appVersion: '2.8.0',
     category: 'integration-delivery',
     keywords: ['appwrite', 'baas', 'backend', 'api', 'database', 'authentication', 'storage', 'functions'],
     hasValuesSchema: true,
