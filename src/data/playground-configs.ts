@@ -933,6 +933,26 @@ export const chartConfigs: Record<string, ChartConfig> = {
   ],
   'paperless-ngx': [
     {
+      name: 'Network compatibility',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Enable legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation applied to chart-owned resources',
+        },
+      ],
+    },
+    {
       name: 'Application',
       fields: [
         {
@@ -1287,6 +1307,26 @@ export const chartConfigs: Record<string, ChartConfig> = {
     },
   ],
   openreplay: [
+    {
+      name: 'Network compatibility',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Enable legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation applied to chart-owned resources',
+        },
+      ],
+    },
     {
       name: 'Public endpoint',
       fields: [
@@ -1981,6 +2021,26 @@ export const chartConfigs: Record<string, ChartConfig> = {
     },
   ],
   opensign: [
+    {
+      name: 'Network compatibility',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Enable legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation applied to chart-owned resources',
+        },
+      ],
+    },
     {
       name: 'Application',
       fields: [
@@ -6548,6 +6608,26 @@ export const chartConfigs: Record<string, ChartConfig> = {
   ],
   pimcore: [
     {
+      name: 'Network compatibility',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Enable legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation applied to chart-owned resources',
+        },
+      ],
+    },
+    {
       name: 'Application',
       fields: [
         {
@@ -8772,6 +8852,26 @@ export const chartConfigs: Record<string, ChartConfig> = {
     },
   ],
   kibana: [
+    {
+      name: 'Network compatibility',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Enable legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation applied to chart-owned resources',
+        },
+      ],
+    },
     {
       name: 'Application listener',
       fields: [
@@ -13658,6 +13758,26 @@ export const chartConfigs: Record<string, ChartConfig> = {
     },
   ],
   wordpress: [
+    {
+      name: 'Network compatibility',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Enable legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation applied to chart-owned resources',
+        },
+      ],
+    },
     {
       name: 'General',
       fields: [
@@ -21037,6 +21157,26 @@ export const chartConfigs: Record<string, ChartConfig> = {
   ],
   countly: [
     {
+      name: 'Network compatibility',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Enable legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation applied to chart-owned resources',
+        },
+      ],
+    },
+    {
       name: 'General',
       fields: [
         {
@@ -21166,6 +21306,53 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'text',
           default: '',
           description: 'Bucket name',
+        },
+        {
+          label: 'Use workload identity',
+          key: 'backup.s3.credentialsFromPodIdentity',
+          type: 'toggle',
+          default: 'false',
+          description: 'Use EKS Pod Identity or IRSA instead of static credentials',
+        },
+        {
+          label: 'AWS region',
+          key: 'backup.s3.region',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'backup.s3.credentialsFromPodIdentity': 'true' },
+          description: 'Required AWS region for workload identity',
+        },
+        {
+          label: 'Existing S3 credentials Secret',
+          key: 'backup.s3.existingSecret',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'backup.s3.credentialsFromPodIdentity': 'false' },
+          description: 'Secret with access-key and secret-key',
+        },
+        {
+          label: 'Create backup ServiceAccount',
+          key: 'backup.serviceAccount.create',
+          type: 'toggle',
+          default: 'true',
+          visibleWhen: { 'backup.s3.credentialsFromPodIdentity': 'true' },
+          description: 'Create a dedicated identity for the backup',
+        },
+        {
+          label: 'Backup ServiceAccount name',
+          key: 'backup.serviceAccount.name',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'backup.s3.credentialsFromPodIdentity': 'true' },
+          description: 'Existing or custom backup ServiceAccount name',
+        },
+        {
+          label: 'Backup IAM role annotation',
+          key: 'backup.serviceAccount.annotations.eks\\.amazonaws\\.com/role-arn',
+          type: 'text',
+          default: '',
+          visibleWhen: { 'backup.s3.credentialsFromPodIdentity': 'true', 'backup.serviceAccount.create': 'true' },
+          description: 'Optional IRSA role ARN for the backup ServiceAccount',
         },
       ],
     },
