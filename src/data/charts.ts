@@ -83,7 +83,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.0.10',
-    appVersion: '2.4.71',
+    appVersion: '2.4.72',
     category: 'networking',
     keywords: ['apache', 'httpd', 'web', 'webserver', 'static-site', 'gateway-api', 'prometheus'],
     hasValuesSchema: true,
