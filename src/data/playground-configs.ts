@@ -1146,6 +1146,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Application listeners',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
           label: 'Web UI listener',
           key: 'containerPorts.web',
           type: 'number',
