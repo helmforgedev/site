@@ -2457,6 +2457,21 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Runtime',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'PostgreSQL image tag',
+          key: 'postgresql.image.tag',
+          type: 'text',
+          default: '18.7-trixie',
+          description: 'Retain PostgreSQL 18 data compatibility; migrate existing data before selecting 19',
+          visibleWhen: { 'postgresql.enabled': 'true' },
+        },
+        {
           label: 'Live workload',
           key: 'live.enabled',
           type: 'toggle',
@@ -4751,6 +4766,21 @@ export const chartConfigs: Record<string, ChartConfig> = {
     {
       name: 'Private resume workspace',
       fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'PostgreSQL image tag',
+          key: 'postgresql.image.tag',
+          type: 'text',
+          default: '18.7-trixie',
+          description: 'Retain PostgreSQL 18 data compatibility; migrate existing data before selecting 19',
+          visibleWhen: { 'postgresql.enabled': 'true' },
+        },
         {
           label: 'Image tag',
           key: 'image.tag',
@@ -7516,6 +7546,21 @@ export const chartConfigs: Record<string, ChartConfig> = {
     {
       name: 'Application',
       fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'PostgreSQL image tag',
+          key: 'postgresql.image.tag',
+          type: 'text',
+          default: '18.7-trixie',
+          description: 'Retain PostgreSQL 18 data compatibility; migrate existing data before selecting 19',
+          visibleWhen: { 'postgresql.enabled': 'true' },
+        },
         {
           label: 'Application HTTP port',
           key: 'containerPorts.http',
@@ -15324,6 +15369,21 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'General',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'PostgreSQL image tag',
+          key: 'postgresql.image.tag',
+          type: 'text',
+          default: '18.7-trixie',
+          description: 'Retain PostgreSQL 18 data compatibility; migrate existing data before selecting 19',
+          visibleWhen: { 'postgresql.enabled': 'true' },
+        },
+        {
           label: 'Web App URL',
           key: 'automatisch.webAppUrl',
           type: 'text',
@@ -16391,6 +16451,21 @@ export const chartConfigs: Record<string, ChartConfig> = {
     {
       name: 'Application listener',
       fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'MySQL image tag',
+          key: 'mysql.image.tag',
+          type: 'text',
+          default: '26.10.0',
+          visibleWhen: { 'mysql.enabled': 'true' },
+          description: 'MySQL Innovation release within the previous engine compatibility lineage',
+        },
         {
           label: 'HTTP listener',
           key: 'containerPorts.http',
