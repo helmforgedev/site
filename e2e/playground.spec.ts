@@ -403,6 +403,26 @@ test.describe('Playground', () => {
     await expect(page.locator('#playground-code')).toContainText('fsGroup: null');
   });
 
+  test('nautilus-trader couples database and message bus dependency choices', async ({ page }) => {
+    await page.goto('/playground');
+    await page.locator('.playground-chart-btn[data-slug="nautilus-trader"]').click();
+    const code = page.locator('#playground-code');
+    const postgresTag = page.locator('input[data-field-key="postgresql.image.tag"]');
+    await expect(postgresTag).toHaveCount(0);
+    await page.locator('select[data-field-key="database.mode"]').selectOption('postgresql');
+    await expect(postgresTag).toHaveValue('18.7-trixie');
+    await expect(code).toContainText('database.mode=postgresql');
+    await expect(code).toContainText('postgresql.enabled=true');
+    await page.locator('select[data-field-key="messageBus.mode"]').selectOption('redis');
+    await expect(code).toContainText('messageBus.mode=redis');
+    await expect(code).toContainText('redis.enabled=true');
+    await page.locator('select[data-field-key="database.mode"]').selectOption('external');
+    await expect(postgresTag).toHaveCount(0);
+    await page.locator('input[data-field-key="database.external.host"]').fill('postgres.example.com');
+    await page.locator('input[data-field-key="database.external.existingSecret"]').fill('postgres-secret');
+    await expect(code).not.toContainText('postgresql.enabled=true');
+    await expect(code).toContainText('database.external.host=postgres.example.com');
+  });
   test('listmonk keeps PostgreSQL 18 and supports dedicated backup identity', async ({ page }) => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="listmonk"]').click();
