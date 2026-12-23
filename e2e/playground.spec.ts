@@ -424,6 +424,57 @@ test.describe('Playground', () => {
     await expect(code).toContainText('ntfy.database.external.existingSecretUrlKey=db-url');
   });
 
+  test('runtime IDs reject leading zeros and accept zero or null', async ({ page }) => {
+    await page.goto('/playground?chart=mongodb');
+    const field = page.locator('input[data-field-key="podSecurityContext.fsGroup"]');
+    const code = page.locator('#playground-code');
+    await field.fill('00123');
+    await expect(code).toContainText('Configuration blocked');
+    await field.fill('0');
+    await expect(code).toContainText('podSecurityContext.fsGroup=0');
+    await field.fill('null');
+    await expect(code).toContainText('podSecurityContext.fsGroup=null');
+  });
+
+  test('ntfy switches between mutually exclusive database configurations', async ({ page }) => {
+    await page.goto('/playground?chart=ntfy&ntfy.database.enabled=true&ntfy.database.existingSecret=legacy-db');
+    const code = page.locator('#playground-code');
+    await expect(code).toContainText('set the external PostgreSQL host');
+    await page.locator('input[data-field-key="ntfy.database.external.host"]').fill('postgres.example.com');
+    await expect(code).toContainText('ntfy.database.existingSecret=legacy-db');
+    await page.locator('[data-section-toggle="External PostgreSQL"]').click();
+    await expect(code).toContainText('set the external PostgreSQL URL Secret');
+    await page.locator('input[data-field-key="ntfy.database.external.existingSecret"]').fill('external-db');
+    await expect(code).toContainText('ntfy.database.external.existingSecret=external-db');
+    await expect(code).not.toContainText('ntfy.database.existingSecret=legacy-db');
+    await page.locator('[data-section-toggle="PostgreSQL"]').click();
+    await page.locator('select[data-field-key="ntfy.database.mode"]').selectOption('sqlite');
+    await expect(code).not.toContainText('ntfy.database.enabled=true');
+    await expect(code).not.toContainText('ntfy.database.external.existingSecret');
+    await page.locator('button[data-field-key="postgresql.enabled"]').click();
+    await expect(code).toContainText('set an existing Secret for bundled PostgreSQL');
+    await page.locator('input[data-field-key="postgresql.auth.existingSecret"]').fill('bundled-db');
+    await expect(code).toContainText('postgresql.enabled=true');
+    await expect(code).toContainText('postgresql.auth.existingSecret=bundled-db');
+    await expect(code).not.toContainText('ntfy.database.external.existingSecret');
+  });
+
+  test('shared PostgreSQL values remain literal text in all output formats', async ({ page }) => {
+    const payload = '<img data-hf-inert="yes">';
+    const params = new URLSearchParams({
+      chart: 'ntfy',
+      'ntfy.database.mode': 'postgresql',
+      'ntfy.database.external.host': payload,
+      'ntfy.database.external.existingSecret': 'ntfy-db',
+    });
+    await page.goto(`/playground?${params.toString()}`);
+    for (const mode of ['helm', 'values', 'argocd', 'flux']) {
+      await page.locator(`[data-output="${mode}"]`).click();
+      await expect(page.locator('#playground-code')).toContainText('data-hf-inert');
+      await expect(page.locator('[data-hf-inert="yes"]')).toHaveCount(0);
+    }
+  });
+
   test('mongodb arbiter output stays within supported topology combinations', async ({ page }) => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="mongodb"]').click();

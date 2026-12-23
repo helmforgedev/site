@@ -27,6 +27,7 @@ interface GroupConfig {
   collapsible?: boolean;
   gateField?: string;
   activationValues?: Record<string, string>;
+  resetSectionsOnExpand?: string[];
   emitDefaultsOnExpand?: boolean;
   fields: FieldConfig[];
 }
@@ -587,6 +588,7 @@ function toggleSection(group: GroupConfig) {
     syncDerivedFieldValues();
   } else {
     // Expand: set gate to true
+    resetAndCollapseSections(group.resetSectionsOnExpand);
     expandedSections.add(group.name);
     if (group.gateField) {
       currentValues[group.gateField] = 'true';
@@ -791,6 +793,7 @@ function expandConfiguredSections(sectionNames?: string[]) {
   const sections = new Set(sectionNames);
   for (const group of getGroups(selectedSlug)) {
     if (!sections.has(group.name)) continue;
+    resetAndCollapseSections(group.resetSectionsOnExpand);
     expandedSections.add(group.name);
     for (const [key, value] of Object.entries(group.activationValues ?? {})) {
       currentValues[key] = value;
@@ -962,6 +965,10 @@ function quoteSetValue(value: string): string {
   return /[^a-zA-Z0-9_./:@%+=-]/.test(helmEscaped) ? `'${helmEscaped.replace(/'/g, "'\\''")}'` : helmEscaped;
 }
 
+function escapeHtml(value: unknown): string {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 function generateHelmOutput(): string {
   if (!selectedSlug) return '';
   const flags = buildSetFlags();
@@ -971,7 +978,7 @@ function generateHelmOutput(): string {
   lines.push(`  --namespace helmforge \\`);
 
   flags.forEach((flag) => {
-    lines.push(`  ${flag} \\`);
+    lines.push(`  ${escapeHtml(flag)} \\`);
   });
 
   lines.push(`  --wait --timeout 5m`);
@@ -986,7 +993,7 @@ function generateValuesYaml(): string {
   }
 
   const lines: string[] = [];
-  lines.push(`<span class="text-zinc-500"># values.yaml for ${selectedName}</span>`);
+  lines.push(`<span class="text-zinc-500"># values.yaml for ${escapeHtml(selectedName)}</span>`);
   lines.push(`<span class="text-zinc-500"># Generated at helmforge.dev/playground</span>`);
   lines.push('');
 
@@ -1003,7 +1010,7 @@ function generateValuesYaml(): string {
           lines.push(`${pad}-`);
           renderYaml(item, indent + 1);
         } else {
-          lines.push(`${pad}- ${item}`);
+          lines.push(`${pad}- ${escapeHtml(item)}`);
         }
       });
       return;
@@ -1012,14 +1019,18 @@ function generateValuesYaml(): string {
     for (const [k, v] of Object.entries(obj)) {
       const pad = '  '.repeat(indent);
       if (typeof v === 'object' && v !== null) {
-        lines.push(`${pad}<span class="text-sky-400">${k}</span>:`);
+        lines.push(`${pad}<span class="text-sky-400">${escapeHtml(k)}</span>:`);
         renderYaml(v, indent + 1);
       } else if (typeof v === 'boolean') {
-        lines.push(`${pad}<span class="text-sky-400">${k}</span>: <span class="text-amber-300">${v}</span>`);
+        lines.push(
+          `${pad}<span class="text-sky-400">${escapeHtml(k)}</span>: <span class="text-amber-300">${escapeHtml(v)}</span>`,
+        );
       } else if (typeof v === 'number') {
-        lines.push(`${pad}<span class="text-sky-400">${k}</span>: <span class="text-amber-300">${v}</span>`);
+        lines.push(
+          `${pad}<span class="text-sky-400">${escapeHtml(k)}</span>: <span class="text-amber-300">${escapeHtml(v)}</span>`,
+        );
       } else {
-        lines.push(`${pad}<span class="text-sky-400">${k}</span>: ${v}`);
+        lines.push(`${pad}<span class="text-sky-400">${escapeHtml(k)}</span>: ${escapeHtml(v)}`);
       }
     }
   }
@@ -1155,6 +1166,31 @@ function getOutputBlockingReason(): string | null {
     );
   if (invalidField) {
     return `Configuration blocked: ${invalidField.validationMessage ?? `set a valid value for ${invalidField.key}`}.`;
+  }
+
+  if (selectedSlug === 'ntfy') {
+    const databaseMode = currentValues['ntfy.database.mode'];
+    const bundled = currentValues['postgresql.enabled'] === 'true';
+    const legacy = currentValues['ntfy.database.enabled'] === 'true';
+    const external = expandedSections.has('External PostgreSQL');
+    if (databaseMode === 'sqlite' && (bundled || legacy || external)) {
+      return 'Configuration blocked: select PostgreSQL mode or clear the PostgreSQL settings.';
+    }
+    if ((bundled && (legacy || external)) || (legacy && external)) {
+      return 'Configuration blocked: select only one PostgreSQL connection method.';
+    }
+    if (bundled && !currentValues['postgresql.auth.existingSecret']?.trim()) {
+      return 'Configuration blocked: set an existing Secret for bundled PostgreSQL.';
+    }
+    if (databaseMode === 'postgresql' && !bundled) {
+      if (!currentValues['ntfy.database.external.host']?.trim()) {
+        return 'Configuration blocked: set the external PostgreSQL host.';
+      }
+      const secretKey = legacy ? 'ntfy.database.existingSecret' : 'ntfy.database.external.existingSecret';
+      if (!currentValues[secretKey]?.trim()) {
+        return 'Configuration blocked: set the external PostgreSQL URL Secret.';
+      }
+    }
   }
 
   if (selectedSlug === 'keycloak') {
@@ -1338,6 +1374,9 @@ function shouldPreserveString(key: string): boolean {
         'ntfy.database.external.host',
         'ntfy.database.external.existingSecret',
         'ntfy.database.external.existingSecretUrlKey',
+        'ntfy.database.existingSecret',
+        'ntfy.database.existingSecretKey',
+        'postgresql.auth.existingSecret',
       ].includes(key)) ||
     (selectedSlug === 'omnigraph' && getFieldConfig(key)?.type === 'text') ||
     (selectedSlug === 'redis' && (key === 'tls.existingSecret' || key === 'tls.expectedPeerName')) ||
@@ -1467,7 +1506,7 @@ function updateOutput() {
         const tag = document.createElement('span');
         tag.className =
           'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-primary/5 border border-primary/20 text-primary-light';
-        tag.innerHTML = `<span class="font-mono text-[10px]">${c.key}</span><span class="text-text-muted">=</span><span class="font-mono">${c.value}</span>`;
+        tag.innerHTML = `<span class="font-mono text-[10px]">${escapeHtml(c.key)}</span><span class="text-text-muted">=</span><span class="font-mono">${escapeHtml(c.value)}</span>`;
         diffListEl.appendChild(tag);
       });
     } else {
@@ -1547,6 +1586,16 @@ function loadFromUrl() {
       scenarioOnlyKeys.add(key);
       hasChanges = true;
     }
+  }
+
+  if (
+    selectedSlug === 'ntfy' &&
+    !params.has('ntfy.database.mode') &&
+    (currentValues['ntfy.database.enabled'] === 'true' ||
+      currentValues['postgresql.enabled'] === 'true' ||
+      expandedSections.has('External PostgreSQL'))
+  ) {
+    currentValues['ntfy.database.mode'] = 'postgresql';
   }
 
   if (hasChanges) {
