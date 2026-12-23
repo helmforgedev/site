@@ -15443,6 +15443,20 @@ export const chartConfigs: Record<string, ChartConfig> = {
           description: 'Number of Appwrite API replicas',
         },
         {
+          label: 'External Jobs Secret',
+          key: 'appwrite.jobsSecret.existingSecret',
+          type: 'text',
+          default: '',
+          description: 'Existing Secret shared with an external Appwrite orchestrator',
+        },
+        {
+          label: 'Jobs Secret Key',
+          key: 'appwrite.jobsSecret.key',
+          type: 'text',
+          default: 'appwrite-jobs-secret',
+          description: 'Key containing the jobs API credential',
+        },
+        {
           label: 'API Listener Port',
           key: 'api.containerPort',
           type: 'number',
