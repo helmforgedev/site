@@ -16538,28 +16538,6 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Application listener',
       fields: [
         {
-          label: 'Service links',
-          key: 'enableServiceLinks',
-          type: 'toggle',
-          default: 'false',
-          description: 'Inject legacy Kubernetes Service environment variables',
-        },
-        {
-          label: 'Resource owner annotation',
-          key: 'commonAnnotations.example\\.com/owner',
-          type: 'text',
-          default: '',
-          description: 'Optional annotation on chart-owned resource metadata. Use podAnnotations for Pods.',
-        },
-        {
-          label: 'MySQL image tag',
-          key: 'mysql.image.tag',
-          type: 'text',
-          default: '26.10.0',
-          visibleWhen: { 'mysql.enabled': 'true' },
-          description: 'MySQL Innovation release within the previous engine compatibility lineage',
-        },
-        {
           label: 'HTTP listener',
           key: 'containerPorts.http',
           type: 'number',
