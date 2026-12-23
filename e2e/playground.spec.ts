@@ -726,7 +726,9 @@ test.describe('Playground', () => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="vaultwarden"]').click();
 
-    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('1.37.1');
+    const appVersion = charts.find((chart) => chart.slug === 'vaultwarden')?.appVersion;
+    if (!appVersion) throw new Error('Vaultwarden appVersion is missing from the chart catalog');
+    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue(appVersion);
     await expect(page.locator('input[data-field-key="vaultwarden.proxy.trustedProxies"]')).toHaveValue('local');
     await expect(page.locator('input[data-field-key="vaultwarden.rateLimit.unauthenticated.seconds"]')).toHaveValue(
       '60',
