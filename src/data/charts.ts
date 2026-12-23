@@ -135,7 +135,7 @@ export const charts: Chart[] = [
     description: 'Open-source business automation platform - self-hosted Zapier alternative with PostgreSQL and Redis',
     maturity: 'stable',
     backup: false,
-    version: '1.4.3',
+    version: '1.5.0',
     appVersion: '0.15.0',
     category: 'integration-delivery',
     keywords: ['automation', 'workflow', 'zapier', 'automatisch', 'self-hosted'],
