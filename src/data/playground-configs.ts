@@ -19894,10 +19894,24 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'General',
       fields: [
         {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation on chart-owned resource metadata',
+        },
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '5.61.0',
+          default: '5.67.0',
           description: 'Pinned HelmForge Strapi base image tag',
         },
         {
@@ -19972,6 +19986,20 @@ export const chartConfigs: Record<string, ChartConfig> = {
       collapsible: true,
       gateField: 'backup.enabled',
       fields: [
+        {
+          label: 'AWS workload identity',
+          key: 'backup.s3.credentialsFromPodIdentity',
+          type: 'toggle',
+          default: 'false',
+          description: 'Use ambient credentials instead of static S3 access keys',
+        },
+        {
+          label: 'AWS region',
+          key: 'backup.s3.region',
+          type: 'text',
+          default: '',
+          description: 'Region of the S3 bucket for AWS workload identity',
+        },
         {
           label: 'Schedule',
           key: 'backup.schedule',
