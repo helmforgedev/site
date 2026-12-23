@@ -360,6 +360,37 @@ test.describe('Playground', () => {
     await expect(page.locator('select[data-field-key="notediscovery.defaultTheme"]')).toHaveValue('light');
   });
 
+  test('mongodb accepts a platform-assigned fsGroup', async ({ page }) => {
+    await page.goto('/playground');
+    await page.locator('.playground-chart-btn[data-slug="mongodb"]').click();
+    const field = page.locator('input[data-field-key="podSecurityContext.fsGroup"]');
+    await field.fill('null');
+    await expect(page.locator('#playground-code')).toContainText('podSecurityContext.fsGroup=null');
+    await page.locator('[data-output="values"]').click();
+    await expect(page.locator('#playground-code')).toContainText('fsGroup: null');
+  });
+
+  test('listmonk emits its selected Deployment strategy', async ({ page }) => {
+    await page.goto('/playground');
+    await page.locator('.playground-chart-btn[data-slug="listmonk"]').click();
+    await page.locator('select[data-field-key="strategy.type"]').selectOption('Recreate');
+    await expect(page.locator('#playground-code')).toContainText('strategy.type=Recreate');
+  });
+
+  test('ntfy uses its external PostgreSQL URL Secret', async ({ page }) => {
+    await page.goto('/playground');
+    await page.locator('.playground-chart-btn[data-slug="ntfy"]').click();
+    await page.locator('[data-section-toggle="External PostgreSQL"]').click();
+    await page.locator('input[data-field-key="ntfy.database.external.host"]').fill('postgres.example.com');
+    await page.locator('input[data-field-key="ntfy.database.external.existingSecret"]').fill('ntfy-db');
+    await page.locator('input[data-field-key="ntfy.database.external.existingSecretUrlKey"]').fill('db-url');
+    const code = page.locator('#playground-code');
+    await expect(code).toContainText('ntfy.database.mode=postgresql');
+    await expect(code).toContainText('ntfy.database.external.host=postgres.example.com');
+    await expect(code).toContainText('ntfy.database.external.existingSecret=ntfy-db');
+    await expect(code).toContainText('ntfy.database.external.existingSecretUrlKey=db-url');
+  });
+
   test('mongodb arbiter output stays within supported topology combinations', async ({ page }) => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="mongodb"]').click();
