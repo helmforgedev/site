@@ -6307,10 +6307,17 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Application',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: 'v0.75.0',
+          default: 'v0.76.1',
           description: 'Pinned official MediKeep image tag',
         },
         {
