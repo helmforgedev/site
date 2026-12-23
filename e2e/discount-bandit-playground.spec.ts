@@ -16,5 +16,5 @@ test('Discount Bandit exposes the retained MySQL lineage and resource metadata',
   await page.locator('input[data-field-key^="commonAnnotations."]').fill('platform-team');
   await page.locator('.playground-output-btn[data-output="values"]').click();
   await expect(output).toContainText('commonAnnotations:');
-  await expect(output).toContainText('example.com/owner: platform-team');
+  await expect(output).toContainText('example.com/owner: "platform-team"');
 });
