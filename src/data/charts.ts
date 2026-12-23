@@ -554,7 +554,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '3.2.5',
-    appVersion: '1.31.10',
+    appVersion: '1.31.11',
     category: 'integration-delivery',
     keywords: ['generic'],
     hasValuesSchema: true,
