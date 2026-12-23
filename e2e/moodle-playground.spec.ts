@@ -50,3 +50,16 @@ test('Moodle rejects invalid and conflicting listener ports', async ({ page }) =
   await expect(code).toContainText('containerPorts.http=18080');
   await expect(code).toContainText('metrics.port=19090');
 });
+
+test('Moodle keeps Service environment links opt-in', async ({ page }) => {
+  await page.goto('/playground');
+  await page.locator('.playground-chart-btn[data-slug="moodle"]').click();
+  const toggle = page.locator('button[data-field-key="enableServiceLinks"]');
+  const output = page.locator('#playground-code');
+  await expect(toggle).toBeVisible();
+  await expect(output).not.toContainText('enableServiceLinks');
+  await toggle.click();
+  await expect(output).toContainText('enableServiceLinks=true');
+  await toggle.click();
+  await expect(output).not.toContainText('enableServiceLinks');
+});

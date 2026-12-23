@@ -1030,7 +1030,7 @@ export const charts: Chart[] = [
     description: 'Moodle LMS with immutable code, PostgreSQL/MySQL/MariaDB selection and managed cron',
     maturity: 'stable',
     backup: false,
-    version: '1.2.3',
+    version: '1.2.4',
     appVersion: '5.2.2',
     category: 'integration-delivery',
     keywords: ['moodle', 'lms', 'education', 'php', 'kubernetes'],
