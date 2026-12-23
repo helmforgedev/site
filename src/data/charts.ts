@@ -55,7 +55,7 @@ export const charts: Chart[] = [
     description: 'Open-source event management and ticketing platform with PostgreSQL backend',
     maturity: 'stable',
     backup: false,
-    version: '1.2.17',
+    version: '1.3.0',
     appVersion: '2.0-M5-2609',
     category: 'skip-prediction',
     keywords: ['events', 'ticketing', 'conference', 'alfio', 'self-hosted'],
