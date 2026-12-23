@@ -14390,6 +14390,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'General',
       fields: [
         {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: '12.0.1-php8.5-apache-trixie',
+          description: 'Pinned official application image',
+        },
+        {
           label: 'Replica Count',
           key: 'replicaCount',
           type: 'number',
