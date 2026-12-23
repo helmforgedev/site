@@ -1388,7 +1388,7 @@ export const charts: Chart[] = [
     description: 'RabbitMQ for Kubernetes with explicit single-node and cluster modes',
     maturity: 'stable',
     backup: false,
-    version: '1.9.0',
+    version: '1.9.1',
     appVersion: '4.4.2',
     category: 'streaming-messaging',
     keywords: ['rabbitmq', 'amqp', 'messaging', 'queue', 'cluster'],
