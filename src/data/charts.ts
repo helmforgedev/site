@@ -1628,7 +1628,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '2.0.10',
-    appVersion: '9.2.1',
+    appVersion: '9.2.2',
     category: 'database',
     keywords: ['valkey', 'cache', 'datastore', 'sentinel', 'cluster', 'database', 'key-value', 'in-memory', 'ha'],
     hasValuesSchema: true,
