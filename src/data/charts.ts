@@ -396,7 +396,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: true,
     version: '1.4.13',
-    appVersion: '0.98.1',
+    appVersion: '0.98.2',
     category: 'skip-prediction',
     keywords: ['docmost', 'wiki', 'documentation', 'knowledge-base', 'collaboration', 'postgres', 'redis'],
     hasValuesSchema: true,
