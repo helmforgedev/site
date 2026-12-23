@@ -159,6 +159,7 @@ function hasMoodleListenerConflict(values: Record<string, string>): boolean {
 }
 
 function isValidFieldValue(field: FieldConfig, value: string, values: Record<string, string>): boolean {
+  if (field.type === 'toggle' && value !== 'true' && value !== 'false') return false;
   if (!isValidNumberValue(field, value)) return false;
   if (field.pattern !== undefined && value !== '' && !new RegExp(field.pattern).test(value)) return false;
   if (hasMoodleListenerConflict(values) && (field.key === 'containerPorts.http' || field.key === 'metrics.port')) {
@@ -1324,6 +1325,20 @@ function coerceValue(key: string, value: string): boolean | number | string {
 
 function shouldPreserveString(key: string): boolean {
   return (
+    (selectedSlug === 'countly' &&
+      [
+        'backup.s3.existingSecret',
+        'backup.serviceAccount.name',
+        'backup.s3.bucket',
+        'backup.s3.region',
+        'backup.s3.endpoint',
+      ].includes(key)) ||
+    (selectedSlug === 'ntfy' &&
+      [
+        'ntfy.database.external.host',
+        'ntfy.database.external.existingSecret',
+        'ntfy.database.external.existingSecretUrlKey',
+      ].includes(key)) ||
     (selectedSlug === 'omnigraph' && getFieldConfig(key)?.type === 'text') ||
     (selectedSlug === 'redis' && (key === 'tls.existingSecret' || key === 'tls.expectedPeerName')) ||
     /(^|\.)extraEnv\[\d+\]\.value$/.test(key) ||
@@ -1512,6 +1527,7 @@ function loadFromUrl() {
     for (const field of group.fields) {
       const val = params.get(field.key);
       if (val !== null) {
+        if (field.type === 'toggle' && !isValidFieldValue(field, val, currentValues)) continue;
         setFieldValue(field.key, val);
         enforceFieldConflicts(field, val);
         hasChanges = true;

@@ -21439,6 +21439,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'text',
           default: '',
           visibleWhen: { 'backup.s3.credentialsFromPodIdentity': 'true' },
+          requiredWhen: { 'backup.enabled': 'true', 'backup.s3.credentialsFromPodIdentity': 'true' },
           description: 'Required AWS region for workload identity',
         },
         {
@@ -21463,6 +21464,11 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'text',
           default: '',
           visibleWhen: { 'backup.s3.credentialsFromPodIdentity': 'true' },
+          requiredWhen: {
+            'backup.enabled': 'true',
+            'backup.s3.credentialsFromPodIdentity': 'true',
+            'backup.serviceAccount.create': 'false',
+          },
           description: 'Existing or custom backup ServiceAccount name',
         },
         {
