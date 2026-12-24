@@ -1948,6 +1948,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Application',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
           label: 'Public URL',
           key: 'documenso.publicUrl',
           type: 'text',

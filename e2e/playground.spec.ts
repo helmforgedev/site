@@ -7,6 +7,14 @@ test.describe('Playground', () => {
     await page.locator('.playground-chart-btn[data-slug="documenso"]').click();
     const code = page.locator('#playground-code');
 
+    const serviceLinks = page.locator('button[data-field-key="enableServiceLinks"]');
+    await expect(serviceLinks).toBeVisible();
+    await expect(code).not.toContainText('enableServiceLinks');
+    await serviceLinks.click();
+    await expect(code).toContainText('enableServiceLinks=true');
+    await serviceLinks.click();
+    await expect(code).not.toContainText('enableServiceLinks');
+
     await expect(page.locator('input[data-field-key="replicaCount"]')).toHaveAttribute('max', '1');
 
     await page.locator('button[data-field-key="database.external.enabled"]').click();
