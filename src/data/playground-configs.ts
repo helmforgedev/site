@@ -14699,20 +14699,6 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'General',
       fields: [
         {
-          label: 'Database image tag',
-          key: 'postgresql.image.tag',
-          type: 'text',
-          default: '19.0-trixie',
-          description: 'Retain the existing engine pin when upgrading persistent data',
-        },
-        {
-          label: 'Service links',
-          key: 'enableServiceLinks',
-          type: 'toggle',
-          default: 'false',
-          description: 'Inject legacy Kubernetes Service environment variables',
-        },
-        {
           label: 'Replica Count',
           key: 'flowise.replicaCount',
           type: 'number',
