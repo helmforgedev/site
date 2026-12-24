@@ -5221,6 +5221,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Workspace and identity',
       fields: [
         {
+          label: 'Database image tag',
+          key: 'postgresql.image.tag',
+          type: 'text',
+          default: '0.8.6-pg16-bookworm@sha256:ccc6e83d6e35e931dc7c5def2022729d5a6c370318d099181995567ff1fb4d6b',
+          description: 'Pinned pgvector PostgreSQL 16 image',
+        },
+        {
           label: 'Image tag',
           key: 'image.tag',
           type: 'text',
@@ -8330,6 +8337,20 @@ export const chartConfigs: Record<string, ChartConfig> = {
     {
       name: 'General',
       fields: [
+        {
+          label: 'Database image tag',
+          key: 'postgresql.image.tag',
+          type: 'text',
+          default: '14-vectorchord0.4.3-pgvectors0.2.0',
+          description: 'Pinned database image with the Immich vector extensions',
+        },
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
         {
           label: 'Server Replicas',
           key: 'server.replicaCount',
