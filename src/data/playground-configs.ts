@@ -5548,10 +5548,32 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Identity and onboarding',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Resource owner annotation',
+          key: 'commonAnnotations.example\\.com/owner',
+          type: 'text',
+          default: '',
+          description: 'Optional annotation on chart-owned resource metadata. Use podAnnotations for Pods.',
+        },
+        {
+          label: 'PostgreSQL image tag',
+          key: 'postgresql.image.tag',
+          type: 'text',
+          default: '18.7-trixie',
+          description: 'Retain PostgreSQL 18 data compatibility; migrate existing data before selecting 19',
+          visibleWhen: { 'postgresql.enabled': 'true' },
+        },
+        {
           label: 'Image tag',
           key: 'image.tag',
           type: 'text',
-          default: 'v2.16.0',
+          default: 'v2.14.0',
           description: 'Pinned official Pocket ID release',
         },
         {
