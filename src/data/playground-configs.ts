@@ -7271,7 +7271,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Server Tag',
           key: 'server.image.tag',
           type: 'text',
-          default: '0.85.0',
+          default: '0.85.1',
           description: 'Pinned NetBird server image tag',
         },
         {
