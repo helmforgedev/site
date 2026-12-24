@@ -726,7 +726,9 @@ test.describe('Playground', () => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="vaultwarden"]').click();
 
-    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('1.37.1');
+    const appVersion = charts.find((chart) => chart.slug === 'vaultwarden')?.appVersion;
+    if (!appVersion) throw new Error('Vaultwarden appVersion is missing from the chart catalog');
+    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue(appVersion);
     await expect(page.locator('input[data-field-key="vaultwarden.proxy.trustedProxies"]')).toHaveValue('local');
     await expect(page.locator('input[data-field-key="vaultwarden.rateLimit.unauthenticated.seconds"]')).toHaveValue(
       '60',
@@ -734,6 +736,15 @@ test.describe('Playground', () => {
     await expect(page.locator('input[data-field-key="vaultwarden.rateLimit.unauthenticated.maxBurst"]')).toHaveValue(
       '50',
     );
+
+    const serviceLinks = page.locator('button[data-field-key="enableServiceLinks"]');
+    const output = page.locator('#playground-code');
+    await expect(serviceLinks).toBeVisible();
+    await expect(output).not.toContainText('enableServiceLinks');
+    await serviceLinks.click();
+    await expect(output).toContainText('enableServiceLinks=true');
+    await serviceLinks.click();
+    await expect(output).not.toContainText('enableServiceLinks');
   });
 
   test('ente scenarios emit safe HA and managed-service values', async ({ page }) => {

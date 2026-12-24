@@ -1366,14 +1366,13 @@ function coerceValue(key: string, value: string): boolean | number | string {
 
 function shouldPreserveString(key: string): boolean {
   return (
-    (selectedSlug === 'countly' &&
-      [
-        'backup.s3.existingSecret',
-        'backup.serviceAccount.name',
-        'backup.s3.bucket',
-        'backup.s3.region',
-        'backup.s3.endpoint',
-      ].includes(key)) ||
+    [
+      'backup.s3.existingSecret',
+      'backup.serviceAccount.name',
+      'backup.s3.bucket',
+      'backup.s3.region',
+      'backup.s3.endpoint',
+    ].includes(key) ||
     (selectedSlug === 'ntfy' &&
       [
         'ntfy.database.external.host',
@@ -1388,7 +1387,8 @@ function shouldPreserveString(key: string): boolean {
     /(^|\.)extraEnv\[\d+\]\.value$/.test(key) ||
     /(^|\.)env\[\d+\]\.value$/.test(key) ||
     /(^|\.)image\.tag$/.test(key) ||
-    /(^|\.)commonAnnotations\./.test(key)
+    /(^|\.)commonAnnotations\./.test(key) ||
+    key.startsWith('backup.serviceAccount.annotations.')
   );
 }
 
