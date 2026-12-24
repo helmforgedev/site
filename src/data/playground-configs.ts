@@ -5957,10 +5957,17 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Private snippets',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
           label: 'Image tag',
           key: 'image.tag',
           type: 'text',
-          default: '1.5.13',
+          default: '1.6.3',
           description: 'Pinned official application image',
         },
         {
