@@ -17734,6 +17734,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'General',
       fields: [
         {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: 'v2.17.1',
+          description: 'Pinned official application image',
+        },
+        {
           label: 'Storage Size',
           key: 'persistence.size',
           type: 'text',
