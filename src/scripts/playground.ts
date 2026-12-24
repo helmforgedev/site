@@ -241,6 +241,9 @@ function createToggleButton(isOn: boolean): HTMLButtonElement {
 }
 
 function updateToggleVisual(btn: HTMLButtonElement, isOn: boolean) {
+  if (btn.hasAttribute('aria-pressed')) {
+    btn.setAttribute('aria-pressed', String(isOn));
+  }
   btn.className = `relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${isOn ? 'bg-primary' : 'bg-border'}`;
   const dot = btn.querySelector('span');
   if (dot) {
@@ -706,6 +709,8 @@ function buildFieldControl(field: FieldConfig): HTMLElement {
     const isOn = (currentValues[field.key] ?? field.default) === 'true';
     const btn = createToggleButton(isOn);
     btn.dataset.fieldKey = field.key;
+    btn.setAttribute('aria-label', field.label);
+    btn.setAttribute('aria-pressed', String(isOn));
     btn.addEventListener('click', () => {
       const wasOn = currentValues[field.key] === 'true';
       const nextValue = wasOn ? 'false' : 'true';

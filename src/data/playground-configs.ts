@@ -7737,6 +7737,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Workload',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
           label: 'Replicas',
           key: 'replicaCount',
           type: 'number',
@@ -7770,7 +7777,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '1.31.10',
+          default: '1.31.11',
           description: 'Container image tag',
         },
       ],
