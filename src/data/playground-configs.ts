@@ -22573,7 +22573,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: 'v0.65.8',
+          default: 'v0.65.10',
           description: 'Pinned Metabase image tag',
         },
         {
