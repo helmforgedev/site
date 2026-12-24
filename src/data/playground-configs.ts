@@ -13432,7 +13432,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Schedule',
           key: 'backup.schedule',
           type: 'text',
-          default: '0 2 * * *',
+          default: '0 3 * * *',
           description: 'Cron schedule for backups',
         },
         {
