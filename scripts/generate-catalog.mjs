@@ -322,6 +322,8 @@ const COMPANION_DOCUMENTED_CHARTS = [
     description: 'Self-hosted file conversion with persistent SQLite storage, OIDC, External Secrets, and Gateway API support.',
     maturity: 'stable',
     backup: false,
+    version: '2.0.3',
+    appVersion: 'v2.4.0',
   },
   {
     name: 'WebODM',
