@@ -1495,7 +1495,7 @@ export const charts: Chart[] = [
     description: 'Strapi headless CMS with SQLite, MySQL, or PostgreSQL support, uploads persistence, and S3 backups',
     maturity: 'stable',
     backup: true,
-    version: '2.3.22',
+    version: '2.3.23',
     appVersion: '5.67.0',
     category: 'integration-delivery',
     keywords: ['strapi', 'cms', 'headless-cms', 'nodejs', 'postgresql', 'mysql'],
