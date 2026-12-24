@@ -1576,7 +1576,7 @@ export const charts: Chart[] = [
       'Private CRM workspace with native server and worker, PostgreSQL, authenticated Redis and retained encryption identity.',
     maturity: 'stable',
     backup: false,
-    version: '1.0.15',
+    version: '1.1.0',
     appVersion: '2.72.0',
     category: 'skip-prediction',
     keywords: ['twenty', 'crm'],
