@@ -1441,7 +1441,7 @@ export const charts: Chart[] = [
     description: 'Private personal tracking with protected native administrator setup and maintained PostgreSQL.',
     maturity: 'stable',
     backup: false,
-    version: '1.1.2',
+    version: '1.2.0',
     appVersion: '10.5.0',
     category: 'skip-prediction',
     keywords: ['ryot', 'tracking', 'collections', 'kubernetes'],
