@@ -12,8 +12,11 @@ test('Ryot retains the PostgreSQL 18 pin and exposes resource annotations', asyn
   await expect(output).toContainText('enableServiceLinks=true');
   await toggle.click();
   await expect(output).not.toContainText('enableServiceLinks');
-  await page.locator('input[data-field-key^="commonAnnotations."]').fill('platform-team');
+  await page.locator('input[data-field-key^="commonAnnotations."]').fill(String.raw`platform\team,ops`);
+  await expect(output).toContainText(
+    String.raw`--set-string 'commonAnnotations.example\.com/owner'='platform\\team\,ops'`,
+  );
   await page.locator('.playground-output-btn[data-output="values"]').click();
   await expect(output).toContainText('commonAnnotations:');
-  await expect(output).toContainText('example.com/owner: "platform-team"');
+  await expect(output).toContainText(String.raw`example.com/owner: "platform\\team,ops"`);
 });
