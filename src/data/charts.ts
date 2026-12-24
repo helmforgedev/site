@@ -163,7 +163,7 @@ export const charts: Chart[] = [
       'Self-hosted multi-user digital library with smart shelves, auto metadata, OPDS, and built-in reader for EPUB, PDF, and comics',
     maturity: 'stable',
     backup: false,
-    version: '2.0.7',
+    version: '2.0.8',
     appVersion: '2.3.1',
     category: 'skip-prediction',
     keywords: [
