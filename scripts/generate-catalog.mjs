@@ -252,6 +252,8 @@ const COMPANION_DOCUMENTED_CHARTS = [
     description: 'Interactive Brokers Gateway runtime with safe paper defaults, Secret-file credentials and private TCP access.',
     maturity: 'beta',
     backup: false,
+    version: '1.1.3',
+    appVersion: '10.54',
   },
   {
     name: 'NautilusTrader',
