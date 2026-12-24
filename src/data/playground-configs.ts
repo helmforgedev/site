@@ -13,6 +13,20 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Storage and bootstrap',
       fields: [
         {
+          label: 'Image digest',
+          key: 'image.digest',
+          type: 'text',
+          default: 'sha256:fbee2876c288c26b5b42f22f3562d3522247aa2f6734631e3f20a25063021e68',
+          description: 'OCI image index digest; change together with image.tag',
+        },
+        {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: 'v0.18.1',
+          description: 'Pinned official application image',
+        },
+        {
           label: 'Storage Backend',
           key: 'storage.type',
           type: 'select',
