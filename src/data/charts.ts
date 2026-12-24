@@ -297,7 +297,7 @@ export const charts: Chart[] = [
     maturity: 'stable',
     backup: false,
     version: '1.5.23',
-    appVersion: '2026.12.0',
+    appVersion: '2026.12.2',
     category: 'networking',
     keywords: ['cloudflare', 'tunnel', 'cloudflared', 'zero-trust', 'ingress', 'networking'],
     hasValuesSchema: true,
