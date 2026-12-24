@@ -1784,7 +1784,7 @@ export const charts: Chart[] = [
     description: 'Production-ready singleton runtime for NautilusTrader live nodes and backtests',
     maturity: 'beta',
     backup: false,
-    version: '1.2.2',
+    version: '1.2.3',
     appVersion: 'snapshot-7b766f',
     category: 'integration-delivery',
     keywords: ['nautilustrader', 'algorithmic-trading', 'backtesting', 'fintech', 'kubernetes'],
