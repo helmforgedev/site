@@ -2728,38 +2728,6 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Runtime and database',
       fields: [
         {
-          label: 'Service links',
-          key: 'enableServiceLinks',
-          type: 'toggle',
-          default: 'false',
-          description: 'Inject legacy Kubernetes Service environment variables',
-        },
-        {
-          label: 'Resource owner annotation',
-          key: 'commonAnnotations.example\\.com/owner',
-          type: 'text',
-          default: '',
-          description: 'Optional annotation on chart-owned resource metadata. Use podAnnotations for Pods.',
-        },
-        {
-          label: 'PostgreSQL image tag',
-          key: 'postgresql.image.tag',
-          type: 'text',
-          default: '18.7-trixie',
-          description: 'Retain PostgreSQL 18 data compatibility; migrate existing data before selecting 19',
-          visibleWhen: { 'postgresql.enabled': 'true' },
-        },
-        {
-          label: 'Bundled PostgreSQL listener',
-          key: 'postgresql.service.port',
-          type: 'number',
-          default: '5432',
-          min: 1,
-          max: 65535,
-          description: 'Port used by the bundled database, application connection, and network policy',
-          visibleWhen: { 'postgresql.enabled': 'true' },
-        },
-        {
           label: 'Database type',
           key: 'database.type',
           type: 'select',
