@@ -835,7 +835,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image tag',
           key: 'image.tag',
           type: 'text',
-          default: 'v2.2.1',
+          default: 'v2.4.0',
           description: 'Pinned Transmute image tag',
         },
         {
