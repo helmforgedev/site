@@ -7647,7 +7647,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '6.0.0-apache',
+          default: '6.0.1-apache',
           description: 'Pinned official Matomo Apache image tag',
         },
         {
