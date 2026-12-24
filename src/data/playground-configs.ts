@@ -10274,10 +10274,17 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'General',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '11.0.27-jdk17-temurin-noble',
+          default: '11.0.30-jdk17-temurin-noble',
           description: 'Pinned Tomcat image tag',
         },
         { label: 'Replicas', key: 'replicaCount', type: 'number', default: '1', description: 'Tomcat pod count' },
