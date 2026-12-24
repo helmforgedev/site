@@ -1336,7 +1336,7 @@ export const charts: Chart[] = [
       'Passkey identity provider with protected native initial administrator, retained encryption and signing state.',
     maturity: 'stable',
     backup: false,
-    version: '1.1.2',
+    version: '1.1.3',
     appVersion: '2.14.0',
     category: 'skip-prediction',
     keywords: ['pocket-id', 'oidc', 'passkeys', 'identity'],
