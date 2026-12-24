@@ -553,7 +553,7 @@ export const charts: Chart[] = [
     description: 'Generic Helm Chart for Kubernetes workloads',
     maturity: 'stable',
     backup: false,
-    version: '3.2.5',
+    version: '4.0.0',
     appVersion: '1.31.11',
     category: 'integration-delivery',
     keywords: ['generic'],
