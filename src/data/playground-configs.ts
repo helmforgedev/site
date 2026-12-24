@@ -15469,8 +15469,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           key: 'appwrite.jobsSecret.key',
           type: 'text',
           default: 'appwrite-jobs-secret',
-          description:
-            'Key containing the jobs API credential; renaming a generated single-key Secret preserves its value',
+          description: 'Key containing the jobs API credential; the generated Secret retains previous key aliases',
         },
         {
           label: 'API Listener Port',
