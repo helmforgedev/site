@@ -9994,6 +9994,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
     {
       name: 'General',
       fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
         { label: 'Replicas', key: 'replicaCount', type: 'number', default: '1', description: 'OpenCut pod count' },
         {
           label: 'Resource owner annotation',
@@ -17427,6 +17434,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
     {
       name: 'General',
       fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
         {
           label: 'Context Path',
           key: 'guacamole.contextPath',
