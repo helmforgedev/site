@@ -281,7 +281,7 @@ test.describe('Playground', () => {
   test('matomo exposes the patched image and independent HTTP ports', async ({ page }) => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="matomo"]').click();
-    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('6.0.0-apache');
+    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('6.0.1-apache');
     const listenerPort = page.locator('input[data-field-key="containerPorts.http"]');
     const servicePort = page.locator('input[data-field-key="service.port"]');
     await expect(listenerPort).toHaveValue('80');
@@ -363,7 +363,7 @@ test.describe('Playground', () => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="netbird"]').click();
 
-    await expect(page.locator('input[data-field-key="server.image.tag"]')).toHaveValue('0.85.0');
+    await expect(page.locator('input[data-field-key="server.image.tag"]')).toHaveValue('0.85.1');
     await expect(page.locator('input[data-field-key="dashboard.auth.clientId"]')).toHaveValue('netbird-dashboard');
   });
 

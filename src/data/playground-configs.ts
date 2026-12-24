@@ -185,7 +185,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Core Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: 'nonroot-v0.34.2',
+          default: 'nonroot-v0.34.3',
           description: 'Pinned official non-root Pomerium Core image.',
           visibleWhen: { mode: 'core' },
         },
@@ -233,7 +233,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Controller Image Tag',
           key: 'controller.imageTag',
           type: 'text',
-          default: 'v0.34.2',
+          default: 'v0.34.3',
           description: 'Pinned official Pomerium Ingress Controller image.',
           visibleWhen: { mode: 'controller' },
         },
@@ -268,6 +268,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
     {
       name: 'Authentication and provisioning',
       fields: [
+        {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: '13.4.0',
+          description: 'Pinned official application image',
+        },
         {
           label: 'Generic OAuth',
           key: 'oauth.enabled',
@@ -835,7 +842,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image tag',
           key: 'image.tag',
           type: 'text',
-          default: 'v2.2.1',
+          default: 'v2.4.0',
           description: 'Pinned Transmute image tag',
         },
         {
@@ -5840,10 +5847,17 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Document archive',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
           label: 'Image tag',
           key: 'image.tag',
           type: 'text',
-          default: '26.6.2-rootless',
+          default: '26.8.0-rootless',
           description: 'Pinned official rootless image',
         },
         {
@@ -7271,7 +7285,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Server Tag',
           key: 'server.image.tag',
           type: 'text',
-          default: '0.85.0',
+          default: '0.85.1',
           description: 'Pinned NetBird server image tag',
         },
         {
@@ -7640,7 +7654,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '6.0.0-apache',
+          default: '6.0.1-apache',
           description: 'Pinned official Matomo Apache image tag',
         },
         {
@@ -15457,6 +15471,21 @@ export const chartConfigs: Record<string, ChartConfig> = {
           description: 'Number of Appwrite API replicas',
         },
         {
+          label: 'External Jobs Secret',
+          key: 'appwrite.jobsSecret.existingSecret',
+          type: 'text',
+          default: '',
+          description:
+            'Existing Secret shared with an external Appwrite orchestrator; the generated Secret is retained when removed from the release',
+        },
+        {
+          label: 'Jobs Secret Key',
+          key: 'appwrite.jobsSecret.key',
+          type: 'text',
+          default: 'appwrite-jobs-secret',
+          description: 'Key containing the jobs API credential; the generated Secret retains previous key aliases',
+        },
+        {
           label: 'API Listener Port',
           key: 'api.containerPort',
           type: 'number',
@@ -15999,7 +16028,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '2026.11.0',
+          default: '2026.12.0',
           description: 'Pinned Pi-hole image tag',
         },
         {
@@ -20137,7 +20166,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: 'v1.20.3',
+          default: 'v1.21.0',
           emitDefault: true,
           description: 'Pinned Qdrant image tag',
         },
