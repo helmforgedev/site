@@ -15985,7 +15985,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '2026.11.0',
+          default: '2026.12.0',
           description: 'Pinned Pi-hole image tag',
         },
         {
