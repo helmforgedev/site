@@ -146,11 +146,17 @@ test.describe('Playground', () => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="pocket-id"]').click();
     const engine = page.locator('select[data-field-key="database.type"]');
+    const databaseTag = page.locator('input[data-field-key="postgresql.image.tag"]');
     const code = page.locator('#playground-code');
+    await expect(page.locator('input[data-field-key="image.tag"]')).toHaveValue('v2.14.0');
+    await expect(databaseTag).toHaveCount(0);
     await page.locator('button[data-field-key="postgresql.enabled"]').click();
     await expect(engine).toHaveValue('postgresql');
+    await expect(databaseTag).toHaveValue('18.7-trixie');
     await expect(code).toContainText('postgresql.enabled=true');
+    await expect(code).not.toContainText('postgresql.image.tag=');
     await engine.selectOption('sqlite');
+    await expect(databaseTag).toHaveCount(0);
     await expect(code).not.toContainText('postgresql.enabled=true');
     await page.locator('button[data-field-key="metrics.serviceMonitor.enabled"]').click();
     await expect(code).toContainText('metrics.enabled=true');
