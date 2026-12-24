@@ -5461,10 +5461,17 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Identity and storage',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
           label: 'Image tag',
           key: 'image.tag',
           type: 'text',
-          default: '9.1.1',
+          default: '9.1.2',
           description: 'Pinned official OpenCloud release',
         },
         {
