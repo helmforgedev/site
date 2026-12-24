@@ -434,8 +434,8 @@ export const charts: Chart[] = [
     description:
       'Apache Druid distributed analytics database with coordinator, broker, historical, middlemanager, overlord, and router',
     maturity: 'stable',
-    backup: false,
-    version: '1.4.2',
+    backup: true,
+    version: '1.4.3',
     appVersion: '39.0.0',
     category: 'database',
     keywords: ['druid', 'analytics', 'olap', 'database', 'realtime', 'query'],
