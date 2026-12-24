@@ -1888,6 +1888,20 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Trading safety',
       fields: [
         {
+          label: 'Image digest',
+          key: 'image.digest',
+          type: 'text',
+          default: 'sha256:f06d8f2d2ae13b869fe3797fbecb4b79aa0f628969e1480e406da5d4f4484cc5',
+          description: 'OCI image index digest; change together with image.tag',
+        },
+        {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: '10.54',
+          description: 'Pinned upstream ib-gateway-docker image',
+        },
+        {
           label: 'Trading mode',
           key: 'gateway.tradingMode',
           type: 'select',
@@ -18005,6 +18019,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
     {
       name: 'General',
       fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
         {
           label: 'Database Mode',
           key: 'database.mode',
