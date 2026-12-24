@@ -5840,10 +5840,17 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Document archive',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
           label: 'Image tag',
           key: 'image.tag',
           type: 'text',
-          default: '26.6.2-rootless',
+          default: '26.8.0-rootless',
           description: 'Pinned official rootless image',
         },
         {
