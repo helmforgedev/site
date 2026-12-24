@@ -6940,6 +6940,26 @@ export const chartConfigs: Record<string, ChartConfig> = {
   ],
   pimcore: [
     {
+      name: 'Database',
+      collapsible: true,
+      fields: [
+        {
+          label: 'Database image tag',
+          key: 'mariadb.image.tag',
+          type: 'text',
+          default: '13.0.2',
+          description: 'MariaDB version. Keep it on the existing engine for upgrades that reuse data.',
+        },
+        {
+          label: 'MariaDB server version',
+          key: 'database.serverVersion',
+          type: 'text',
+          default: 'mariadb-13.0.2',
+          description: 'Include the mariadb- prefix and match the selected database image tag.',
+        },
+      ],
+    },
+    {
       name: 'Network compatibility',
       collapsible: true,
       fields: [
@@ -10151,6 +10171,14 @@ export const chartConfigs: Record<string, ChartConfig> = {
           type: 'toggle',
           default: 'false',
           description: 'Deploy HelmForge PostgreSQL',
+        },
+        {
+          label: 'Database image tag',
+          key: 'postgresql.image.tag',
+          type: 'text',
+          default: '18.6-trixie',
+          description: 'Keep the PostgreSQL 18 major when reusing an existing data volume.',
+          visibleWhen: { 'postgresql.enabled': 'true' },
         },
         {
           label: 'Web JVM Options',
