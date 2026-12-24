@@ -540,7 +540,7 @@ export const charts: Chart[] = [
       'Flowise visual AI orchestration with standalone SQLite mode or scalable queue mode backed by Redis and PostgreSQL',
     maturity: 'stable',
     backup: true,
-    version: '1.4.4',
+    version: '1.4.5',
     appVersion: '3.1.3',
     category: 'ai-machine-learning',
     keywords: ['flowise', 'ai', 'llm', 'agents', 'automation', 'redis', 'postgresql'],
