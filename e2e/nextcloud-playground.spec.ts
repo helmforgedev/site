@@ -15,11 +15,11 @@ test('IRSA role annotation is preserved in Helm and values output', async ({ pag
 
   const output = page.locator('#playground-code');
   await expect(output).toContainText(
-    String.raw`--set 'backup.serviceAccount.annotations.eks\.amazonaws\.com/role-arn'=${roleArn}`,
+    String.raw`--set-string 'backup.serviceAccount.annotations.eks\.amazonaws\.com/role-arn'=${roleArn}`,
   );
 
   await page.locator('.playground-output-btn[data-output="values"]').click();
-  await expect(output).toContainText(`eks.amazonaws.com/role-arn: ${roleArn}`);
+  await expect(output).toContainText(`eks.amazonaws.com/role-arn: "${roleArn}"`);
 });
 
 test('primary object storage emits S3, Secret and workload identity values', async ({ page }) => {
