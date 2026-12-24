@@ -6458,6 +6458,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Application',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
@@ -6703,6 +6710,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
     {
       name: 'Museum',
       fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
         {
           label: 'API Origin',
           key: 'museum.externalUrl',
@@ -22154,6 +22168,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
     {
       name: 'General',
       fields: [
+        {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
         {
           label: 'Deep Storage Type',
           key: 'deepStorage.type',

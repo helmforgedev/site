@@ -163,7 +163,7 @@ export const charts: Chart[] = [
       'Self-hosted multi-user digital library with smart shelves, auto metadata, OPDS, and built-in reader for EPUB, PDF, and comics',
     maturity: 'stable',
     backup: false,
-    version: '2.0.7',
+    version: '2.0.8',
     appVersion: '2.3.1',
     category: 'skip-prediction',
     keywords: [
@@ -434,8 +434,8 @@ export const charts: Chart[] = [
     description:
       'Apache Druid distributed analytics database with coordinator, broker, historical, middlemanager, overlord, and router',
     maturity: 'stable',
-    backup: false,
-    version: '1.4.2',
+    backup: true,
+    version: '1.4.3',
     appVersion: '39.0.0',
     category: 'database',
     keywords: ['druid', 'analytics', 'olap', 'database', 'realtime', 'query'],
@@ -485,7 +485,7 @@ export const charts: Chart[] = [
     description: 'Production-ready Ente Photos with Museum, web applications, PostgreSQL, and external S3 storage',
     maturity: 'stable',
     backup: true,
-    version: '1.1.4',
+    version: '1.1.5',
     appVersion: '0472c929b6070e61fecaf2013d47efce2dcda462',
     category: 'storage',
     keywords: ['ente', 'photos', 'backup', 'encryption', 's3', 'postgresql'],
