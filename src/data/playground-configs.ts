@@ -15447,14 +15447,16 @@ export const chartConfigs: Record<string, ChartConfig> = {
           key: 'appwrite.jobsSecret.existingSecret',
           type: 'text',
           default: '',
-          description: 'Existing Secret shared with an external Appwrite orchestrator',
+          description:
+            'Existing Secret shared with an external Appwrite orchestrator; the generated Secret is retained when removed from the release',
         },
         {
           label: 'Jobs Secret Key',
           key: 'appwrite.jobsSecret.key',
           type: 'text',
           default: 'appwrite-jobs-secret',
-          description: 'Key containing the jobs API credential',
+          description:
+            'Key containing the jobs API credential; renaming a generated single-key Secret preserves its value',
         },
         {
           label: 'API Listener Port',
