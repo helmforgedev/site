@@ -647,7 +647,7 @@ export const charts: Chart[] = [
       'Apache Guacamole clientless remote desktop gateway with guacd, PostgreSQL or MySQL, OIDC/SAML SSO, and S3 backup',
     maturity: 'stable',
     backup: true,
-    version: '1.7.4',
+    version: '1.7.5',
     appVersion: '1.6.0',
     category: 'networking',
     keywords: ['guacamole', 'remote-desktop', 'rdp', 'vnc', 'ssh', 'gateway', 'oidc', 'saml'],
