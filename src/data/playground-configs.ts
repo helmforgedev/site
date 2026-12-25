@@ -12223,7 +12223,8 @@ export const chartConfigs: Record<string, ChartConfig> = {
           key: 'backup.schedule',
           type: 'text',
           default: '0 3 * * *',
-          description: 'Cron schedule for backups',
+          description:
+            'Cron schedule. The job completes the SQL dump before compression and upload. Allow temporary space for both files.',
         },
         {
           label: 'S3 Endpoint',
