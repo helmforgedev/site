@@ -448,7 +448,18 @@ test.describe('Playground', () => {
     await page.locator('input[data-field-key="database.external.host"]').fill('postgres.example.com');
     await page.locator('input[data-field-key="database.external.existingSecret"]').fill('postgres-secret');
     await expect(code).not.toContainText('postgresql.enabled=true');
-    await expect(code).toContainText('database.external.host=postgres.example.com');
+    await expect(code).toContainText('--set-string database.external.host=postgres.example.com');
+    await expect(code).toContainText('--set-string database.external.existingSecret=postgres-secret');
+    await page.locator('select[data-field-key="messageBus.mode"]').selectOption('external');
+    await page.locator('input[data-field-key="messageBus.external.host"]').fill('redis.example.com');
+    await page.locator('input[data-field-key="messageBus.external.existingSecret"]').fill('123');
+    await expect(code).toContainText('--set-string messageBus.external.host=redis.example.com');
+    await expect(code).toContainText('--set-string messageBus.external.existingSecret=123');
+    await page.locator('[data-output="values"]').click();
+    await expect(code).toContainText('host: "postgres.example.com"');
+    await expect(code).toContainText('existingSecret: "postgres-secret"');
+    await expect(code).toContainText('host: "redis.example.com"');
+    await expect(code).toContainText('existingSecret: "123"');
   });
 
   test('atuin exposes a custom listener only for bundled PostgreSQL', async ({ page }) => {
@@ -485,11 +496,13 @@ test.describe('Playground', () => {
     await page.locator('button[data-field-key="backup.s3.credentialsFromPodIdentity"]').click();
     await expect(page.locator('input[data-field-key="backup.s3.existingSecret"]')).toHaveCount(0);
     await page.locator('input[data-field-key="backup.s3.region"]').fill('us-east-2');
-    await page.locator('input[data-field-key="backup.serviceAccount.name"]').fill('listmonk-backup');
+    await page.locator('input[data-field-key="backup.serviceAccount.name"]').fill('123');
     const code = page.locator('#playground-code');
     await expect(code).toContainText('backup.s3.credentialsFromPodIdentity=true');
     await expect(code).toContainText('backup.s3.region=us-east-2');
-    await expect(code).toContainText('backup.serviceAccount.name=listmonk-backup');
+    await expect(code).toContainText('--set-string backup.serviceAccount.name=123');
+    await page.locator('[data-output="values"]').click();
+    await expect(code).toContainText('name: "123"');
   });
 
   test('listmonk emits its selected Deployment strategy', async ({ page }) => {
