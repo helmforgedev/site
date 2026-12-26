@@ -219,6 +219,8 @@ const COMPANION_DOCUMENTED_CHARTS = [
     description: 'JMAP-native webmail for Stalwart with persistent or shared-store state, controlled bootstrap and multi-replica operation.',
     maturity: 'stable',
     backup: false,
+    version: '1.3.5',
+    appVersion: '1.24.0',
   },
   {
     name: 'Discourse',
