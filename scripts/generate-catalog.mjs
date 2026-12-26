@@ -209,7 +209,9 @@ const COMPANION_DOCUMENTED_CHARTS = [
     slug: 'atuin',
     description: 'Encrypted shell history sync with persistent SQLite or scalable PostgreSQL operation.',
     maturity: 'beta',
-    backup: false,
+    backup: true,
+    version: '1.1.5',
+    appVersion: '18.23.0',
   },
   {
     name: 'Bulwark Mail',

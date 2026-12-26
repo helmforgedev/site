@@ -450,6 +450,31 @@ test.describe('Playground', () => {
     await expect(code).not.toContainText('postgresql.enabled=true');
     await expect(code).toContainText('database.external.host=postgres.example.com');
   });
+
+  test('atuin exposes a custom listener only for bundled PostgreSQL', async ({ page }) => {
+    await page.goto('/playground');
+    await page.locator('.playground-chart-btn[data-slug="atuin"]').click();
+    const port = page.locator('input[data-field-key="postgresql.service.port"]');
+    await expect(port).toHaveCount(0);
+    await page.locator('button[data-field-key="postgresql.enabled"]').click();
+    await expect(port).toHaveValue('5432');
+    await port.fill('5433');
+    await expect(page.locator('#playground-code')).toContainText('postgresql.service.port=5433');
+    await port.fill('65536');
+    await expect(page.locator('#playground-code')).toContainText('Configuration blocked');
+    await expect(page.locator('#playground-copy')).toBeDisabled();
+    await port.fill('5433');
+    await expect(page.locator('#playground-copy')).toBeEnabled();
+  });
+
+  test('atuin preserves text settings as quoted values', async ({ page }) => {
+    await page.goto('/playground');
+    await page.locator('.playground-chart-btn[data-slug="atuin"]').click();
+    await page.locator('input[data-field-key="atuin.path"]').fill('/history # archive');
+    await page.locator('[data-output="values"]').click();
+    await expect(page.locator('#playground-code')).toContainText('path: "/history # archive"');
+  });
+
   test('listmonk emits its selected Deployment strategy', async ({ page }) => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="listmonk"]').click();
