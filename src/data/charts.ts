@@ -990,8 +990,8 @@ export const charts: Chart[] = [
     description:
       'Middleware open-source DORA metrics platform with PostgreSQL and Redis for engineering team performance',
     maturity: 'stable',
-    backup: false,
-    version: '1.2.14',
+    backup: true,
+    version: '1.2.15',
     appVersion: '0.3.1',
     category: 'integration-delivery',
     keywords: ['middleware', 'dora', 'metrics', 'devops', 'engineering', 'performance', 'self-hosted'],
