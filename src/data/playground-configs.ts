@@ -15228,7 +15228,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '1.13.5',
+          default: '1.14.0',
           description: 'Pinned Langflow image tag',
         },
         {
