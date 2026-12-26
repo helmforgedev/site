@@ -122,7 +122,7 @@ export const charts: Chart[] = [
     description: 'Authelia authentication and authorization server with SSO, MFA, and OpenID Connect',
     maturity: 'stable',
     backup: true,
-    version: '1.5.21',
+    version: '1.5.22',
     appVersion: '4.39.28',
     category: 'security',
     keywords: ['authelia', 'authentication', 'authorization', 'sso', 'mfa', 'oidc', 'forward-auth'],
