@@ -1587,6 +1587,20 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Database',
       fields: [
         {
+          label: 'Service links',
+          key: 'enableServiceLinks',
+          type: 'toggle',
+          default: 'false',
+          description: 'Inject legacy Kubernetes Service environment variables',
+        },
+        {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: '10.3.0@sha256:e892b15db4cb16ec5b65194d73318a956ff8bb3491fa59c5a5177b8f8ca89144',
+          description: 'Pinned official application image',
+        },
+        {
           label: 'PostgreSQL user',
           key: 'questdb.pgUser',
           type: 'text',

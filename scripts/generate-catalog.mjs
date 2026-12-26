@@ -298,6 +298,8 @@ const COMPANION_DOCUMENTED_CHARTS = [
     description: 'Real-time time-series analytics with secure credentials, persistent storage and Prometheus metrics.',
     maturity: 'beta',
     backup: false,
+    version: '1.2.3',
+    appVersion: '10.3.0',
   },
   {
     name: 'RustFS',
