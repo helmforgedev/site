@@ -463,8 +463,8 @@ export const charts: Chart[] = [
       'Production-ready Elasticsearch cluster with intelligent presets, automated backups, ILM policies, and multi-role architecture',
     maturity: 'stable',
     backup: true,
-    version: '2.1.2',
-    appVersion: '9.5.7',
+    version: '2.1.3',
+    appVersion: '9.6.0',
     category: 'database',
     keywords: [
       'elasticsearch',

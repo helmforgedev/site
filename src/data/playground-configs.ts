@@ -9949,6 +9949,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'General',
       fields: [
         {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: '9.6.0',
+          description: 'Pinned official application image',
+        },
+        {
           label: 'Profile',
           key: 'clusterProfile',
           type: 'select',
