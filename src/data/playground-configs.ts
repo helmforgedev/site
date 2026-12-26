@@ -3212,6 +3212,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
       name: 'Runtime and storage',
       fields: [
         {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: '1.24.0-always',
+          description: 'Pinned official application image',
+        },
+        {
           label: 'Configuration mode',
           key: 'config.mode',
           type: 'select',
