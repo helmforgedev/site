@@ -1,9 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { expect, test } from '@playwright/test';
 
-for (const [chart, schedule] of [
-  ['open-webui', '0 3 * * *'],
-]) {
+for (const [chart, schedule] of [['open-webui', '0 3 * * *']]) {
   const role = `arn:aws:iam::123456789012:role/${chart}-backup`;
   test(`${chart} playground renders backup inputs for the selected S3 authentication mode`, async ({ page }) => {
     await page.goto(`/playground?chart=${chart}&backup.enabled=true`);
