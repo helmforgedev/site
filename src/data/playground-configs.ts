@@ -542,7 +542,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image tag',
           key: 'image.tag',
           type: 'text',
-          default: '1.0.7',
+          default: '1.1.0',
           description: 'Pinned RustFS server image tag',
         },
         {
@@ -9948,6 +9948,13 @@ export const chartConfigs: Record<string, ChartConfig> = {
     {
       name: 'General',
       fields: [
+        {
+          label: 'Image tag',
+          key: 'image.tag',
+          type: 'text',
+          default: '9.6.0',
+          description: 'Pinned official application image',
+        },
         {
           label: 'Profile',
           key: 'clusterProfile',
