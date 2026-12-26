@@ -1521,7 +1521,7 @@ export const charts: Chart[] = [
     description: 'Apache Superset BI platform with web, worker, and beat deployments backed by PostgreSQL and Redis',
     maturity: 'stable',
     backup: true,
-    version: '1.4.5',
+    version: '1.4.6',
     appVersion: '6.1.0',
     category: 'skip-prediction',
     keywords: ['superset', 'bi', 'analytics', 'visualization', 'dashboard', 'sql', 'celery'],
