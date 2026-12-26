@@ -1082,7 +1082,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image tag',
           key: 'image.tag',
           type: 'text',
-          default: 'v1.2.4',
+          default: 'v1.3.2',
           description: 'Pinned Stalwart server image tag',
         },
         {
