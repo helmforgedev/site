@@ -2,6 +2,7 @@
 import { expect, test } from '@playwright/test';
 
 for (const [chart, schedule] of [
+  ['authelia', '0 2 * * *'],
   ['open-webui', '0 3 * * *'],
   ['superset', '0 3 * * *'],
 ]) {
