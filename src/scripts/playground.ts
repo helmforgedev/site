@@ -1379,6 +1379,13 @@ function shouldPreserveString(key: string): boolean {
       'backup.s3.region',
       'backup.s3.endpoint',
     ].includes(key) ||
+    (selectedSlug === 'nautilus-trader' &&
+      [
+        'database.external.host',
+        'database.external.existingSecret',
+        'messageBus.external.host',
+        'messageBus.external.existingSecret',
+      ].includes(key)) ||
     (selectedSlug === 'ntfy' &&
       [
         'ntfy.database.external.host',

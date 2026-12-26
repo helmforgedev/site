@@ -312,6 +312,8 @@ const COMPANION_DOCUMENTED_CHARTS = [
     description: 'Mail and collaboration server with external-secret-native configuration, guarded HA and HTTP/TCP/TLS Gateway API routes.',
     maturity: 'beta',
     backup: false,
+    version: '1.1.6',
+    appVersion: '1.3.2',
   },
   {
     name: 'Temporal',
