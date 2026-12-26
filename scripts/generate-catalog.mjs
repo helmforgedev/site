@@ -309,6 +309,8 @@ const COMPANION_DOCUMENTED_CHARTS = [
     description: 'S3-compatible object storage with standalone or distributed topology, durable volumes and replication setup.',
     maturity: 'alpha',
     backup: false,
+    version: '1.2.3',
+    appVersion: '1.1.0',
   },
   {
     name: 'Stalwart',
