@@ -13315,7 +13315,7 @@ export const chartConfigs: Record<string, ChartConfig> = {
           label: 'Image Tag',
           key: 'image.tag',
           type: 'text',
-          default: '26.8.2',
+          default: '26.8.4',
           description: 'Pinned Keycloak image tag',
         },
         {
