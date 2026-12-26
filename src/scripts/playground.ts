@@ -1161,6 +1161,10 @@ ${indentedYaml}
 }
 
 function getOutputBlockingReason(): string | null {
+  const invalidInput = controlsEl?.querySelector<HTMLInputElement>('input[type="number"][data-field-key]:invalid');
+  if (invalidInput) {
+    return `Configuration blocked: set a valid value for ${invalidInput.dataset.fieldKey}.`;
+  }
   const invalidField = getGroups(selectedSlug)
     .flatMap((group) => group.fields)
     .find(
@@ -1382,7 +1386,7 @@ function shouldPreserveString(key: string): boolean {
         'ntfy.database.existingSecretKey',
         'postgresql.auth.existingSecret',
       ].includes(key)) ||
-    (selectedSlug === 'omnigraph' && getFieldConfig(key)?.type === 'text') ||
+    ((selectedSlug === 'omnigraph' || selectedSlug === 'atuin') && getFieldConfig(key)?.type === 'text') ||
     (selectedSlug === 'redis' && (key === 'tls.existingSecret' || key === 'tls.expectedPeerName')) ||
     /(^|\.)extraEnv\[\d+\]\.value$/.test(key) ||
     /(^|\.)env\[\d+\]\.value$/.test(key) ||

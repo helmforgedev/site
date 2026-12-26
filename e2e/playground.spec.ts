@@ -460,6 +460,19 @@ test.describe('Playground', () => {
     await expect(port).toHaveValue('5432');
     await port.fill('5433');
     await expect(page.locator('#playground-code')).toContainText('postgresql.service.port=5433');
+    await port.fill('65536');
+    await expect(page.locator('#playground-code')).toContainText('Configuration blocked');
+    await expect(page.locator('#playground-copy')).toBeDisabled();
+    await port.fill('5433');
+    await expect(page.locator('#playground-copy')).toBeEnabled();
+  });
+
+  test('atuin preserves text settings as quoted values', async ({ page }) => {
+    await page.goto('/playground');
+    await page.locator('.playground-chart-btn[data-slug="atuin"]').click();
+    await page.locator('input[data-field-key="atuin.path"]').fill('/history # archive');
+    await page.locator('[data-output="values"]').click();
+    await expect(page.locator('#playground-code')).toContainText('path: "/history # archive"');
   });
 
   test('listmonk emits its selected Deployment strategy', async ({ page }) => {
