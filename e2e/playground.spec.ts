@@ -505,6 +505,14 @@ test.describe('Playground', () => {
     await expect(code).toContainText('name: "123"');
   });
 
+  test('middleware exports Service links with its default storage and database settings', async ({ page }) => {
+    await page.goto('/playground?chart=middleware');
+    const code = page.locator('#playground-code');
+    await expect(code).not.toContainText('Configuration blocked');
+    await page.locator('button[data-field-key="enableServiceLinks"]').click();
+    await expect(code).toContainText('enableServiceLinks=true');
+  });
+
   test('listmonk emits its selected Deployment strategy', async ({ page }) => {
     await page.goto('/playground');
     await page.locator('.playground-chart-btn[data-slug="listmonk"]').click();
