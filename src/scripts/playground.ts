@@ -1161,9 +1161,11 @@ ${indentedYaml}
 }
 
 function getOutputBlockingReason(): string | null {
-  const invalidInput = controlsEl?.querySelector<HTMLInputElement>('input[type="number"][data-field-key]:invalid');
-  if (invalidInput) {
-    return `Configuration blocked: set a valid value for ${invalidInput.dataset.fieldKey}.`;
+  if (
+    selectedSlug === 'atuin' &&
+    controlsEl?.querySelector('input[data-field-key="postgresql.service.port"]:invalid')
+  ) {
+    return 'Configuration blocked: set a valid value for postgresql.service.port.';
   }
   const invalidField = getGroups(selectedSlug)
     .flatMap((group) => group.fields)
