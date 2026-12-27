@@ -1401,8 +1401,8 @@ export const charts: Chart[] = [
     description:
       'Private resume authoring with native PDF generation, PostgreSQL and retained authentication and encryption keys.',
     maturity: 'stable',
-    backup: false,
-    version: '1.0.5',
+    backup: true,
+    version: '1.1.0',
     appVersion: '5.3.0',
     category: 'skip-prediction',
     keywords: ['reactive-resume', 'resume', 'pdf'],
