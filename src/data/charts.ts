@@ -1349,7 +1349,7 @@ export const charts: Chart[] = [
     description: 'PostgreSQL for Kubernetes with explicit standalone and replication modes',
     maturity: 'stable',
     backup: true,
-    version: '3.0.0',
+    version: '3.0.1',
     appVersion: '19.0',
     category: 'database',
     keywords: ['postgresql', 'postgres', 'database', 'replication'],
